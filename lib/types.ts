@@ -6,12 +6,8 @@ export type AdminProfile = {
   full_name: string;
   role: AdminRole;
   is_active: boolean;
-  mfa_required: boolean;
-  two_factor_enabled: boolean;
-  last_seen_at: string | null;
-  deactivated_at: string | null;
+  last_sign_in_at: string | null;
   created_at: string;
-  updated_at: string;
 };
 
 export type MemberPlan = "yearly" | "monthly" | "trial" | "lapsed";

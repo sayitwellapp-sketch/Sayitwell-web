@@ -1,127 +1,118 @@
-import { createAdminClient } from "@/lib/supabase/admin";
-import { mrrFromCounts } from "@/lib/pricing";
 import type { RangeKey } from "@/components/ui/range-selector";
 import { rangeStartDay } from "@/lib/data/range";
-import type { DailyMetric, OverviewStatsRow } from "@/lib/types";
-
-export type FairnessRow = {
-  id: string;
-  question: string;
-  category: string;
-  score: number;
-  headline: string;
-  transcript: string;
-  reviewed: boolean;
-  fair: boolean | null;
-};
+import { isExcludedAppUser, listAppAuthUsers } from "@/lib/data/app-users";
+import { createAppClient } from "@/lib/supabase/app";
 
 export type AiPayload = {
   range: RangeKey;
   kpis: {
     takesToday: number;
-    costToday: number;
-    costPerMember: number;
-    revenuePerMember: number;
     activeMembers: number;
   };
-  settings: {
-    rules: string;
-    model: string;
-  };
   days: string[];
-  costSeries: Array<{ stt: number; ai: number; tts: number }>;
-  rangeTotals: { stt: number; ai: number; tts: number };
-  reviews: FairnessRow[];
+  takeSeries: number[];
 };
+
+type ProfileRow = { id: string };
+type TakeRow = { id: string; user_id: string; recorded_at: string };
+
+const PAGE_SIZE = 1000;
+
+function buildDays(start: Date, now: Date) {
+  const days: string[] = [];
+  const cursor = new Date(start);
+  const end = new Date(
+    Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()),
+  );
+  while (cursor <= end) {
+    days.push(cursor.toISOString().slice(0, 10));
+    cursor.setUTCDate(cursor.getUTCDate() + 1);
+  }
+  return days;
+}
+
+async function loadProfiles(app: ReturnType<typeof createAppClient>) {
+  const profiles: ProfileRow[] = [];
+  for (let offset = 0; ; offset += PAGE_SIZE) {
+    const { data, error } = await app
+      .from("profiles")
+      .select("id")
+      .order("id", { ascending: true })
+      .range(offset, offset + PAGE_SIZE - 1);
+    if (error) throw error;
+
+    const page = (data ?? []) as ProfileRow[];
+    profiles.push(...page);
+    if (page.length < PAGE_SIZE) break;
+  }
+  return profiles;
+}
+
+async function loadTakes(
+  app: ReturnType<typeof createAppClient>,
+  start: Date,
+  now: Date,
+) {
+  const takes: TakeRow[] = [];
+  for (let offset = 0; ; offset += PAGE_SIZE) {
+    const { data, error } = await app
+      .from("takes")
+      .select("id, user_id, recorded_at")
+      .gte("recorded_at", start.toISOString())
+      .lte("recorded_at", now.toISOString())
+      .order("recorded_at", { ascending: true })
+      .order("id", { ascending: true })
+      .range(offset, offset + PAGE_SIZE - 1);
+    if (error) throw error;
+
+    const page = (data ?? []) as TakeRow[];
+    takes.push(...page);
+    if (page.length < PAGE_SIZE) break;
+  }
+  return takes;
+}
 
 export async function getAiData(
   range: RangeKey = "30d",
 ): Promise<AiPayload> {
-  const admin = createAdminClient();
+  const app = createAppClient();
   const now = new Date();
-  const [statsResult, metricsResult, settingsResult, reviewsResult] =
-    await Promise.all([
-      admin.from("overview_stats").select("*").eq("id", 1).maybeSingle(),
-      admin
-        .from("daily_metrics")
-        .select("*")
-        .gte("day", rangeStartDay(range, now))
-        .lte("day", now.toISOString().slice(0, 10))
-        .order("day", { ascending: true }),
-      admin.from("app_settings").select("rules_version, scoring_model").eq("id", 1).maybeSingle(),
-      admin
-        .from("fairness_reviews")
-        .select("*")
-        .order("created_at", { ascending: true }),
-    ]);
-  const queryError = [
-    statsResult.error,
-    metricsResult.error,
-    settingsResult.error,
-    reviewsResult.error,
-  ].find(Boolean);
-  if (queryError) throw queryError;
-
-  const row = (statsResult.data ?? {
-    active_members: 0,
-    monthly_members: 0,
-    yearly_members: 0,
-  }) as OverviewStatsRow;
-  const days = (metricsResult.data ?? []) as DailyMetric[];
-  const today = now.toISOString().slice(0, 10);
-  const todaysMetric = days.find((metric) => metric.day === today);
-  const costToday = todaysMetric
-    ? Number(todaysMetric.cost_stt) +
-      Number(todaysMetric.cost_ai) +
-      Number(todaysMetric.cost_tts)
-    : 0;
-  const rangeCost = days.reduce(
-    (sum, d) =>
-      sum + Number(d.cost_stt) + Number(d.cost_ai) + Number(d.cost_tts),
-    0,
+  const start = new Date(`${rangeStartDay(range, now)}T00:00:00.000Z`);
+  const todayStart = new Date(
+    Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()),
   );
-  const active = Math.max(1, row.active_members);
-  const mrr = mrrFromCounts(row.monthly_members, row.yearly_members);
+  const [profiles, users, takes] = await Promise.all([
+    loadProfiles(app),
+    listAppAuthUsers(app),
+    loadTakes(app, start, now),
+  ]);
+  const excludedIds = new Set(
+    users.filter(isExcludedAppUser).map((user) => user.id),
+  );
+  const memberIds = new Set(
+    profiles
+      .map((profile) => profile.id)
+      .filter((id) => !excludedIds.has(id)),
+  );
+  const memberTakes = takes.filter((take) => memberIds.has(take.user_id));
+  const days = buildDays(start, now);
+  const countByDay = new Map(days.map((day) => [day, 0]));
+  for (const take of memberTakes) {
+    const day = take.recorded_at.slice(0, 10);
+    if (countByDay.has(day)) {
+      countByDay.set(day, (countByDay.get(day) ?? 0) + 1);
+    }
+  }
 
   return {
     range,
     kpis: {
-      takesToday: todaysMetric?.takes ?? 0,
-      costToday: +costToday.toFixed(2),
-      costPerMember: +(rangeCost / active).toFixed(2),
-      revenuePerMember: +(mrr / active).toFixed(2),
-      activeMembers: row.active_members,
+      takesToday: memberTakes.filter(
+        (take) => new Date(take.recorded_at) >= todayStart,
+      ).length,
+      activeMembers: memberIds.size,
     },
-    settings: {
-      rules: settingsResult.data?.rules_version ?? "—",
-      model: settingsResult.data?.scoring_model ?? "—",
-    },
-    days: days.map((d) => d.day),
-    costSeries: days.map((d) => ({
-      stt: Number(d.cost_stt),
-      ai: Number(d.cost_ai),
-      tts: Number(d.cost_tts),
-    })),
-    rangeTotals: {
-      stt: +days.reduce((s, d) => s + Number(d.cost_stt), 0).toFixed(2),
-      ai: +days.reduce((s, d) => s + Number(d.cost_ai), 0).toFixed(2),
-      tts: +days.reduce((s, d) => s + Number(d.cost_tts), 0).toFixed(2),
-    },
-    reviews: (reviewsResult.data ?? []) as FairnessRow[],
+    days,
+    takeSeries: days.map((day) => countByDay.get(day) ?? 0),
   };
-}
-
-export async function markFairnessReview(
-  id: string,
-  fair: boolean,
-) {
-  const admin = createAdminClient();
-  const { data, error } = await admin
-    .from("fairness_reviews")
-    .update({ reviewed: true, fair })
-    .eq("id", id)
-    .select("*")
-    .maybeSingle();
-  if (error) throw error;
-  return data as FairnessRow | null;
 }

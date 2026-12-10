@@ -1,7 +1,6 @@
 import { z } from "zod";
 import { requireAdminSession } from "@/lib/auth/session";
 import { createPrompt } from "@/lib/data/content";
-import { logActivity } from "@/lib/data/activity";
 import { handleRouteError, jsonOk } from "@/lib/api";
 
 const bodySchema = z.object({
@@ -18,7 +17,7 @@ const bodySchema = z.object({
 
 export async function POST(req: Request) {
   try {
-    const session = await requireAdminSession("content.write");
+    await requireAdminSession("content.write");
     const body = bodySchema.parse(await req.json());
     const row = await createPrompt({
       id: body.id,
@@ -31,10 +30,6 @@ export async function POST(req: Request) {
       hints: body.hints,
       model_answer: body.model_answer ?? null,
     });
-    await logActivity(
-      session.profile.full_name || session.email,
-      `Created prompt ${body.id}`,
-    );
     return jsonOk(row);
   } catch (err) {
     return handleRouteError(err);

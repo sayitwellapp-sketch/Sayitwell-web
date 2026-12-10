@@ -40,6 +40,21 @@ node scripts/import-prototype-prompts.mjs
 
 The checked-in export contains all 135 prototype prompts and their four sub-prompts. The app database remains the source of truth after import.
 
+## Bootstrapping admin users
+
+Supabase Auth users should be created through the Auth Admin API, not inserted into `auth.users` by a SQL migration. Admin roles are stored in Auth `app_metadata`; the app checks that role against the user's corresponding `public.profiles` row. The `bootstrap:admins` script creates or updates the configured Auth users and upserts those profile rows:
+
+```powershell
+$env:ADMIN_OWNER_EMAIL = "owner@example.com"
+$env:ADMIN_OWNER_NAME = "Prince"
+$env:ADMIN_ADMIN_EMAIL = "admin@example.com"
+$env:ADMIN_ADMIN_NAME = "Salam"
+# Set passwords securely only when creating accounts that do not exist yet.
+npm.cmd run bootstrap:admins
+```
+
+Set `NEXT_PUBLIC_SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` for the intended Supabase project first. The script also reads `.env.local` for those project settings. Do not put passwords in migrations or committed files. Existing Auth users have their display-name and role metadata updated without changing their passwords. New profiles use the app defaults for settings such as timezone, appearance, and voice.
+
 ## Deploy on Vercel
 
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.

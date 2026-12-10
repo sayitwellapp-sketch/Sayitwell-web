@@ -1,31 +1,14 @@
-import { z } from "zod";
 import { requireAdminSession } from "@/lib/auth/session";
-import { updateOnboardingCopy } from "@/lib/data/content";
-import { logActivity } from "@/lib/data/activity";
-import { handleRouteError, jsonOk } from "@/lib/api";
+import { handleRouteError, jsonError } from "@/lib/api";
 
-const bodySchema = z.object({
-  items: z.array(
-    z.object({
-      id: z.string().min(1),
-      body: z.string(),
-    }),
-  ),
-});
-
-export async function PATCH(req: Request) {
+export async function PATCH() {
   try {
-    const session = await requireAdminSession("content.write");
-    const body = bodySchema.parse(await req.json());
-    const updated = [];
-    for (const item of body.items) {
-      updated.push(await updateOnboardingCopy(item.id, item.body));
-    }
-    await logActivity(
-      session.profile.full_name || session.email,
-      "Updated onboarding copy",
+    await requireAdminSession("content.write");
+    return jsonError(
+      "Onboarding copy cannot be edited because no onboarding table is configured.",
+      501,
+      "NOT_CONFIGURED",
     );
-    return jsonOk(updated);
   } catch (err) {
     return handleRouteError(err);
   }

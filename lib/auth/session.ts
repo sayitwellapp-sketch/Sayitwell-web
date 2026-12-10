@@ -1,8 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
-import {
-  getAdminProfileByUserId,
-  touchAdminLastSeen,
-} from "@/lib/auth/profile";
+import { getAdminProfileForUser } from "@/lib/auth/profile";
 import type { AdminProfile, AdminRole } from "@/lib/types";
 import {
   assertPermission,
@@ -41,7 +38,7 @@ export async function requireAdminSession(
     throw new AuthError("Not authenticated");
   }
 
-  const profile = await getAdminProfileByUserId(user.id);
+  const profile = await getAdminProfileForUser(user);
 
   if (!profile || !profile.is_active) {
     throw new AuthError("Admin access denied", 403, "NOT_ADMIN");
@@ -64,8 +61,6 @@ export async function requireAdminSession(
       throw e;
     }
   }
-
-  void touchAdminLastSeen(user.id);
 
   return session;
 }

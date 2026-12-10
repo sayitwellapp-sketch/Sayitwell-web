@@ -1,13 +1,13 @@
 /**
- * Create / upsert initial admin users in the connected Supabase project.
+ * Create / upsert initial admin users and profiles in the connected project.
  *
  * Usage (PowerShell):
  *   $env:ADMIN_OWNER_EMAIL="prince@sayitwell.app"
  *   $env:ADMIN_OWNER_PASSWORD="..."
- *   $env:ADMIN_OWNER_NAME="Prince Wasim"
+ *   $env:ADMIN_OWNER_NAME="Prince"
  *   $env:ADMIN_ADMIN_EMAIL="salam@sayitwell.app"
  *   $env:ADMIN_ADMIN_PASSWORD="..."
- *   $env:ADMIN_ADMIN_NAME="Salam Murtaza"
+ *   $env:ADMIN_ADMIN_NAME="Salam"
  *   node scripts/bootstrap-admins.mjs
  */
 import { createClient } from "@supabase/supabase-js";
@@ -46,20 +46,20 @@ const admins = [
   {
     email: process.env.ADMIN_OWNER_EMAIL,
     password: process.env.ADMIN_OWNER_PASSWORD,
-    full_name: process.env.ADMIN_OWNER_NAME || "Prince Wasim",
+    full_name: process.env.ADMIN_OWNER_NAME || "Prince",
     role: "owner",
   },
   {
     email: process.env.ADMIN_ADMIN_EMAIL,
     password: process.env.ADMIN_ADMIN_PASSWORD,
-    full_name: process.env.ADMIN_ADMIN_NAME || "Salam Murtaza",
+    full_name: process.env.ADMIN_ADMIN_NAME || "Salam",
     role: "admin",
   },
-].filter((a) => a.email && a.password);
+].filter((a) => a.email);
 
 if (!admins.length) {
   console.error(
-    "Set ADMIN_OWNER_EMAIL/PASSWORD and/or ADMIN_ADMIN_EMAIL/PASSWORD",
+    "Set ADMIN_OWNER_EMAIL and/or ADMIN_ADMIN_EMAIL",
   );
   process.exit(1);
 }
@@ -72,11 +72,19 @@ async function upsertAdmin(entry) {
   let user = list.data.users.find((u) => u.email?.toLowerCase() === email);
 
   if (!user) {
+    if (!entry.password) {
+      throw new Error(`Set a password to create the missing Auth user ${email}`);
+    }
+
     const created = await supabase.auth.admin.createUser({
       email,
       password: entry.password,
       email_confirm: true,
-      user_metadata: { full_name: entry.full_name, is_admin: true },
+      user_metadata: {
+        display_name: entry.full_name,
+        full_name: entry.full_name,
+        is_admin: true,
+      },
       app_metadata: { admin_role: entry.role },
     });
     if (created.error) throw created.error;
@@ -88,6 +96,7 @@ async function upsertAdmin(entry) {
       email_confirm: true,
       user_metadata: {
         ...user.user_metadata,
+        display_name: entry.full_name,
         full_name: entry.full_name,
         is_admin: true,
       },
@@ -97,20 +106,40 @@ async function upsertAdmin(entry) {
     console.log(`Updated auth user ${email}`);
   }
 
-  // Live sayitwell-admin schema: id = auth user id
-  const { error } = await supabase.from("admin_profiles").upsert(
-    {
-      id: user.id,
-      email,
-      full_name: entry.full_name,
-      role: entry.role,
-      two_factor_enabled: false,
-    },
-    { onConflict: "id" },
-  );
+  const { data: profile, error: profileLookupError } = await supabase
+    .from("profiles")
+    .select("id")
+    .eq("id", user.id)
+    .maybeSingle();
 
-  if (error) throw error;
-  console.log(`Upserted admin_profiles row for ${email} (${entry.role})`);
+  if (profileLookupError) throw profileLookupError;
+
+  const updatedAt = new Date().toISOString();
+  const profileResult = profile
+    ? await supabase
+        .from("profiles")
+        .update({ display_name: entry.full_name, updated_at: updatedAt })
+        .eq("id", user.id)
+    : await supabase.from("profiles").insert({
+        id: user.id,
+        display_name: entry.full_name,
+        avatar_url: null,
+        timezone: "UTC",
+        appearance: "Light",
+        voice: "System",
+        commit_mins: 5,
+        autodel_policy: "Keep",
+        signin_provider: "Email",
+        onboarded: false,
+        tips_dismissed: false,
+        shuffle: 0,
+        stripe_customer_id: null,
+        created_at: updatedAt,
+        updated_at: updatedAt,
+      });
+
+  if (profileResult.error) throw profileResult.error;
+  console.log(`Upserted public.profiles row for ${email}`);
 }
 
 for (const entry of admins) {

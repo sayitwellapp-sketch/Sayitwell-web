@@ -1,5 +1,6 @@
 import type { RangeKey } from "@/components/ui/range-selector";
 import { arrFromMrr, mrrFromCounts, PRICING } from "@/lib/pricing";
+import { listAppAuthUsers } from "@/lib/data/app-users";
 import { createAppClient } from "@/lib/supabase/app";
 import type { StoreSource } from "@/lib/types";
 
@@ -55,6 +56,27 @@ export type SubscriptionsPayload = {
 };
 
 const DAY_MS = 86_400_000;
+const PAGE_SIZE = 1000;
+
+async function loadSubscriptions(app: ReturnType<typeof createAppClient>) {
+  const subscriptions: SubscriptionRow[] = [];
+  for (let offset = 0; ; offset += PAGE_SIZE) {
+    const { data, error } = await app
+      .from("subscriptions")
+      .select(
+        "id, user_id, plan, status, provider, stripe_subscription_id, stripe_price_id, trial_ends_at, current_period_start, current_period_end, cancel_at_period_end, created_at, updated_at",
+      )
+      .order("created_at", { ascending: true })
+      .order("id", { ascending: true })
+      .range(offset, offset + PAGE_SIZE - 1);
+    if (error) throw error;
+
+    const page = (data ?? []) as SubscriptionRow[];
+    subscriptions.push(...page);
+    if (page.length < PAGE_SIZE) break;
+  }
+  return subscriptions;
+}
 
 function rangeStart(range: RangeKey, now: Date): Date {
   const d = new Date(now);
@@ -165,15 +187,7 @@ export async function getSubscriptionsData(
   );
   const todayKey = dayKey(now);
 
-  const { data: subsData, error } = await app
-    .from("subscriptions")
-    .select(
-      "id, user_id, plan, status, provider, stripe_subscription_id, stripe_price_id, trial_ends_at, current_period_start, current_period_end, cancel_at_period_end, created_at, updated_at",
-    )
-    .order("created_at", { ascending: true });
-
-  if (error) throw error;
-  const subs = (subsData ?? []) as SubscriptionRow[];
+  const subs = await loadSubscriptions(app);
   if (subs.length === 0) return emptyPayload(range);
 
   const monthly = subs.filter(
@@ -183,7 +197,7 @@ export async function getSubscriptionsData(
     (s) => isPaying(s, now) && isYearlyPlan(s.plan),
   ).length;
   const trial = subs.filter((s) => isInTrial(s, now)).length;
-  const activeMembers = Math.max(1, monthly + yearly + trial);
+  const activeMembers = monthly + yearly + trial;
   const mrr = mrrFromCounts(monthly, yearly);
 
   const stores = { apple: 0, google: 0, web: 0 };
@@ -253,11 +267,18 @@ export async function getSubscriptionsData(
   const trialsEnding: SubscriptionsPayload["trialsEnding"] = [];
   if (endingToday.length > 0) {
     const userIds = [...new Set(endingToday.map((s) => s.user_id))];
-    const [{ data: profiles }, emailById, takeCounts] = await Promise.all([
-      app.from("profiles").select("id, display_name").in("id", userIds),
-      loadEmails(app, userIds),
-      countTakesInTrial(app, endingToday),
-    ]);
+    const [{ data: profiles, error: profilesError }, users, takeCounts] =
+      await Promise.all([
+        app.from("profiles").select("id, display_name").in("id", userIds),
+        listAppAuthUsers(app),
+        countTakesInTrial(app, endingToday),
+      ]);
+    if (profilesError) throw profilesError;
+    const emailById = new Map(
+      users
+        .filter((user) => userIds.includes(user.id))
+        .map((user) => [user.id, user.email ?? ""]),
+    );
     const nameById = new Map(
       (profiles ?? []).map((p) => [
         p.id as string,
@@ -301,27 +322,11 @@ export async function getSubscriptionsData(
     },
     churn: {
       cancellations,
-      cancelPct: +((cancellations / activeMembers) * 100).toFixed(1),
+      cancelPct: activeMembers
+        ? +((cancellations / activeMembers) * 100).toFixed(1)
+        : 0,
     },
   };
-}
-
-async function loadEmails(
-  app: ReturnType<typeof createAppClient>,
-  userIds: string[],
-) {
-  const map = new Map<string, string>();
-  await Promise.all(
-    userIds.map(async (id) => {
-      try {
-        const { data, error } = await app.auth.admin.getUserById(id);
-        if (!error && data.user?.email) map.set(id, data.user.email);
-      } catch {
-        // ignore missing auth users
-      }
-    }),
-  );
-  return map;
 }
 
 async function countTakesInTrial(
@@ -339,7 +344,8 @@ async function countTakesInTrial(
       if (s.trial_ends_at) {
         query = query.lte("recorded_at", s.trial_ends_at);
       }
-      const { count } = await query;
+      const { count, error } = await query;
+      if (error) throw error;
       counts.set(s.user_id, count ?? 0);
     }),
   );

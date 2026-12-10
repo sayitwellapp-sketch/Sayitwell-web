@@ -1,7 +1,6 @@
 import { z } from "zod";
 import { requireAdminSession } from "@/lib/auth/session";
 import { updatePrompt } from "@/lib/data/content";
-import { logActivity } from "@/lib/data/activity";
 import { handleRouteError, jsonOk } from "@/lib/api";
 
 const bodySchema = z.object({
@@ -20,23 +19,10 @@ export async function PATCH(
   ctx: { params: Promise<{ id: string }> },
 ) {
   try {
-    const session = await requireAdminSession("content.write");
+    await requireAdminSession("content.write");
     const { id } = await ctx.params;
     const body = bodySchema.parse(await req.json());
     const row = await updatePrompt(id, body);
-    if (body.is_live !== undefined) {
-      await logActivity(
-        session.profile.full_name || session.email,
-        body.is_live
-          ? `Turned on prompt ${id}`
-          : `Turned off prompt ${id}`,
-      );
-    } else {
-      await logActivity(
-        session.profile.full_name || session.email,
-        `Updated prompt ${id}`,
-      );
-    }
     return jsonOk(row);
   } catch (err) {
     return handleRouteError(err);

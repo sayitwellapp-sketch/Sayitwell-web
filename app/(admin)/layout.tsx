@@ -1,6 +1,6 @@
 import { AdminShell } from "@/components/layout/admin-shell";
 import { createClient } from "@/lib/supabase/server";
-import { getAdminProfileByUserId } from "@/lib/auth/profile";
+import { getAdminProfileForUser } from "@/lib/auth/profile";
 import { redirect } from "next/navigation";
 
 const ROLE_LABEL: Record<string, string> = {
@@ -24,7 +24,7 @@ export default async function AdminLayout({
     redirect("/login");
   }
 
-  const profile = await getAdminProfileByUserId(user.id);
+  const profile = await getAdminProfileForUser(user);
   if (!profile?.is_active) {
     redirect("/login");
   }

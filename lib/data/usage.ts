@@ -1,9 +1,9 @@
 import { C } from "@/lib/colors";
 import type { RangeKey } from "@/components/ui/range-selector";
-import { createAdminClient } from "@/lib/supabase/admin";
-import { createAppClient } from "@/lib/supabase/app";
 import { rangeStartDay } from "@/lib/data/range";
-import type { DailyMetric, OverviewStatsRow, PromptRow } from "@/lib/types";
+import { isExcludedAppUser, listAppAuthUsers } from "@/lib/data/app-users";
+import { createAppClient } from "@/lib/supabase/app";
+import type { PromptRow } from "@/lib/types";
 
 export type UsagePayload = {
   range: RangeKey;
@@ -23,6 +23,18 @@ export type UsagePayload = {
   leastPrompts: PromptRow[];
 };
 
+type ProfileRow = { id: string };
+type GoalRow = { user_id: string; goal_name: string; sort_order: number };
+type TakeRow = {
+  user_id: string;
+  recorded_at: string;
+  scores: Record<string, unknown> | null;
+};
+type TakeDateRow = { user_id: string; recorded_at: string };
+
+const PAGE_SIZE = 1000;
+const DAY_MS = 86_400_000;
+
 const GOAL_COLORS = [
   C.blue,
   C.amber,
@@ -35,85 +47,206 @@ const GOAL_COLORS = [
   "#8D9AB0",
 ];
 
+function scoreValues(scores: TakeRow["scores"]) {
+  if (!scores) return [];
+  return Object.values(scores).filter(
+    (score): score is number =>
+      typeof score === "number" && Number.isFinite(score),
+  );
+}
+
+function buildDays(start: Date, now: Date) {
+  const days: string[] = [];
+  const cursor = new Date(start);
+  const end = new Date(
+    Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()),
+  );
+  while (cursor <= end) {
+    days.push(cursor.toISOString().slice(0, 10));
+    cursor.setUTCDate(cursor.getUTCDate() + 1);
+  }
+  return days;
+}
+
+function getCurrentStreak(days: Set<string>, now: Date) {
+  const cursor = new Date(
+    Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()),
+  );
+  if (!days.has(cursor.toISOString().slice(0, 10))) {
+    cursor.setUTCDate(cursor.getUTCDate() - 1);
+  }
+
+  let streak = 0;
+  while (days.has(cursor.toISOString().slice(0, 10))) {
+    streak += 1;
+    cursor.setUTCDate(cursor.getUTCDate() - 1);
+  }
+  return streak;
+}
+
+async function loadProfiles(app: ReturnType<typeof createAppClient>) {
+  const profiles: ProfileRow[] = [];
+  for (let offset = 0; ; offset += PAGE_SIZE) {
+    const { data, error } = await app
+      .from("profiles")
+      .select("id")
+      .order("id", { ascending: true })
+      .range(offset, offset + PAGE_SIZE - 1);
+    if (error) throw error;
+
+    const page = (data ?? []) as ProfileRow[];
+    profiles.push(...page);
+    if (page.length < PAGE_SIZE) break;
+  }
+  return profiles;
+}
+
+async function loadTakes(
+  app: ReturnType<typeof createAppClient>,
+  start: Date,
+  end: Date,
+) {
+  const takes: TakeRow[] = [];
+  for (let offset = 0; ; offset += PAGE_SIZE) {
+    const { data, error } = await app
+      .from("takes")
+      .select("id, user_id, recorded_at, scores")
+      .gte("recorded_at", start.toISOString())
+      .lte("recorded_at", end.toISOString())
+      .order("recorded_at", { ascending: true })
+      .order("id", { ascending: true })
+      .range(offset, offset + PAGE_SIZE - 1);
+    if (error) throw error;
+
+    const page = (data ?? []) as TakeRow[];
+    takes.push(...page);
+    if (page.length < PAGE_SIZE) break;
+  }
+  return takes;
+}
+
+async function loadTakeDates(app: ReturnType<typeof createAppClient>) {
+  const takes: TakeDateRow[] = [];
+  for (let offset = 0; ; offset += PAGE_SIZE) {
+    const { data, error } = await app
+      .from("takes")
+      .select("id, user_id, recorded_at")
+      .order("recorded_at", { ascending: true })
+      .order("id", { ascending: true })
+      .range(offset, offset + PAGE_SIZE - 1);
+    if (error) throw error;
+
+    const page = (data ?? []) as TakeDateRow[];
+    takes.push(...page);
+    if (page.length < PAGE_SIZE) break;
+  }
+  return takes;
+}
+
 export async function getUsageData(
   range: RangeKey = "30d",
 ): Promise<UsagePayload> {
-  const admin = createAdminClient();
   const app = createAppClient();
   const now = new Date();
-  const [
-    statsResult,
-    metricsResult,
-    membersResult,
-    promptsResult,
-    promptUsageResult,
-    takeActivity,
-  ] = await Promise.all([
-    admin.from("overview_stats").select("*").eq("id", 1).maybeSingle(),
-    admin
-      .from("daily_metrics")
-      .select("*")
-      .gte("day", rangeStartDay(range, now))
-      .lte("day", now.toISOString().slice(0, 10))
-      .order("day", { ascending: true }),
-    admin
-      .from("members")
-      .select("id, main_goal, streak, is_test"),
-    app.from("prompts").select("*"),
-    app.from("prompt_usage_counts").select("prompt_id, uses"),
-    loadRecentTakeActivity(app, now),
-  ]);
-  const queryError = [
-    statsResult.error,
-    metricsResult.error,
-    membersResult.error,
-    promptsResult.error,
-    promptUsageResult.error,
-  ].find(Boolean);
-  if (queryError) throw queryError;
-
-  const row = (statsResult.data ?? { active_members: 0 }) as OverviewStatsRow;
-  const days = (metricsResult.data ?? []) as DailyMetric[];
-  const members = membersResult.data ?? [];
-  const testIds = new Set(
-    members.filter((member) => member.is_test).map((member) => member.id),
+  const start = new Date(`${rangeStartDay(range, now)}T00:00:00.000Z`);
+  const todayStart = new Date(
+    Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()),
   );
-  const memberRows = members.filter((member) => !member.is_test);
-  const recentTakes = takeActivity.filter((take) => !testIds.has(take.user_id));
-  const todayStart = new Date(now);
-  todayStart.setUTCHours(0, 0, 0, 0);
-  const dau = new Set(
-    recentTakes
-      .filter((take) => new Date(take.recorded_at) >= todayStart)
-      .map((take) => take.user_id),
-  ).size;
-  const wau = new Set(recentTakes.map((take) => take.user_id)).size;
+  const weekStart = new Date(todayStart.getTime() - 6 * DAY_MS);
+
+  const [profiles, users, goalResult, promptsResult, usageResult, takes, allTakeDates] =
+    await Promise.all([
+      loadProfiles(app),
+      listAppAuthUsers(app),
+      app
+        .from("user_goals")
+        .select("user_id, goal_name, sort_order")
+        .order("sort_order", { ascending: true }),
+      app.from("prompts").select("*"),
+      app.from("prompt_usage_counts").select("prompt_id, uses"),
+      loadTakes(app, start, now),
+      loadTakeDates(app),
+    ]);
+
+  if (goalResult.error) throw goalResult.error;
+  if (promptsResult.error) throw promptsResult.error;
+  if (usageResult.error) throw usageResult.error;
+
+  const excludedIds = new Set(
+    users.filter(isExcludedAppUser).map((user) => user.id),
+  );
+  const memberIds = new Set(
+    profiles
+      .map((profile) => profile.id)
+      .filter((id) => !excludedIds.has(id)),
+  );
+  const members = [...memberIds];
+  const recentTakes = takes.filter((take) => memberIds.has(take.user_id));
+
+  const days = buildDays(start, now);
+  const dayStats = new Map(
+    days.map((day) => [day, { takes: 0, scores: [] as number[] }]),
+  );
+  for (const take of recentTakes) {
+    const day = take.recorded_at.slice(0, 10);
+    const stats = dayStats.get(day);
+    if (!stats) continue;
+    stats.takes += 1;
+    stats.scores.push(...scoreValues(take.scores));
+  }
+
   const takesToday = recentTakes.filter(
     (take) => new Date(take.recorded_at) >= todayStart,
-  ).length;
-  const streaks = memberRows.map((m) => Number(m.streak ?? 0));
-  const avgStreak = streaks.length
-    ? +(streaks.reduce((a, b) => a + b, 0) / streaks.length).toFixed(1)
-    : 0;
-  const bestStreak = streaks.length ? Math.max(...streaks) : 0;
+  );
+  const dau = new Set(takesToday.map((take) => take.user_id)).size;
+  const wau = new Set(
+    allTakeDates
+      .filter(
+        (take) =>
+          memberIds.has(take.user_id) &&
+          new Date(take.recorded_at) >= weekStart &&
+          new Date(take.recorded_at) <= now,
+      )
+      .map((take) => take.user_id),
+  ).size;
 
-  const goalCounts = new Map<string, number>();
-  for (const m of memberRows) {
-    const g = (m.main_goal as string | null) ?? "Other";
-    goalCounts.set(g, (goalCounts.get(g) ?? 0) + 1);
+  const streakDays = new Map<string, Set<string>>();
+  for (const take of allTakeDates) {
+    if (!memberIds.has(take.user_id)) continue;
+    const daysForMember = streakDays.get(take.user_id) ?? new Set<string>();
+    daysForMember.add(take.recorded_at.slice(0, 10));
+    streakDays.set(take.user_id, daysForMember);
   }
-  const totalGoals = Math.max(1, memberRows.length);
+  const streaks = members.map((id) =>
+    getCurrentStreak(streakDays.get(id) ?? new Set(), now),
+  );
+  const avgStreak = streaks.length
+    ? +(
+        streaks.reduce((total, streak) => total + streak, 0) / streaks.length
+      ).toFixed(1)
+    : 0;
+
+  const goalByUser = new Map<string, string>();
+  for (const row of (goalResult.data ?? []) as GoalRow[]) {
+    if (memberIds.has(row.user_id) && !goalByUser.has(row.user_id)) {
+      goalByUser.set(row.user_id, row.goal_name);
+    }
+  }
+  const goalCounts = new Map<string, number>();
+  for (const goal of goalByUser.values()) {
+    goalCounts.set(goal, (goalCounts.get(goal) ?? 0) + 1);
+  }
   const goals = [...goalCounts.entries()]
     .sort((a, b) => b[1] - a[1])
     .slice(0, 9)
-    .map(([goal, count], i) => ({
+    .map(([goal, count], index) => ({
       goal,
-      pct: Math.round((count / totalGoals) * 100),
-      color: GOAL_COLORS[i % GOAL_COLORS.length],
+      pct: members.length ? Math.round((count / members.length) * 100) : 0,
+      color: GOAL_COLORS[index % GOAL_COLORS.length],
     }));
 
   const usesByPrompt = new Map(
-    (promptUsageResult.data ?? []).map((row) => [
+    (usageResult.data ?? []).map((row) => [
       row.prompt_id as string,
       Number(row.uses),
     ]),
@@ -128,40 +261,23 @@ export async function getUsageData(
   return {
     range,
     kpis: {
-      activeMembers: row.active_members,
+      activeMembers: members.length,
       dau,
       wau,
-      takesToday,
+      takesToday: takesToday.length,
       avgStreak,
-      bestStreak,
+      bestStreak: streaks.length ? Math.max(...streaks) : 0,
     },
-    days: days.map((d) => d.day),
-    takeSeries: days.map((d) => d.takes),
-    avgScoreSeries: days.map((d) => Number(d.avg_score)),
+    days,
+    takeSeries: days.map((day) => dayStats.get(day)?.takes ?? 0),
+    avgScoreSeries: days.map((day) => {
+      const scores = dayStats.get(day)?.scores ?? [];
+      return scores.length
+        ? scores.reduce((total, score) => total + score, 0) / scores.length
+        : 0;
+    }),
     goals,
     mostPrompts,
     leastPrompts,
   };
-}
-
-async function loadRecentTakeActivity(
-  app: ReturnType<typeof createAppClient>,
-  now: Date,
-) {
-  const from = new Date(now);
-  from.setUTCHours(0, 0, 0, 0);
-  from.setUTCDate(from.getUTCDate() - 6);
-  const takes: Array<{ user_id: string; recorded_at: string }> = [];
-  for (let offset = 0; ; offset += 1000) {
-    const { data, error } = await app
-      .from("takes")
-      .select("user_id, recorded_at")
-      .gte("recorded_at", from.toISOString())
-      .order("recorded_at", { ascending: true })
-      .range(offset, offset + 999);
-    if (error) throw error;
-    takes.push(...(data ?? []));
-    if (!data || data.length < 1000) break;
-  }
-  return takes;
 }

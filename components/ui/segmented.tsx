@@ -28,7 +28,7 @@ export function SegmentedControl<T extends string>({
           className={cn(
             "rounded-[9px] px-3 py-1.5 text-[12.5px] font-bold text-muted",
             value === opt.value &&
-              "bg-white text-navy shadow-[0_1px_4px_#06143318]",
+              "bg-blue text-white shadow-[0_1px_4px_#003CFA33]",
           )}
         >
           {opt.label}

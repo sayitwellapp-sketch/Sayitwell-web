@@ -3,8 +3,6 @@
 import { Icon } from "@/components/icons";
 import {
   Button,
-  Card,
-  CardHeader,
   Drawer,
   Field,
   Grid,
@@ -15,7 +13,6 @@ import {
   Switch,
   Table,
   TableWrap,
-  Tag,
   TextArea,
   TextInput,
   Td,
@@ -25,11 +22,11 @@ import {
 } from "@/components/ui";
 import { C } from "@/lib/colors";
 import { apiJson } from "@/lib/client-api";
-import type { ContentPayload, OnboardingRow } from "@/lib/data/content";
+import type { ContentPayload } from "@/lib/data/content";
 import type { PromptRow } from "@/lib/types";
 import { useMemo, useState } from "react";
 
-type Tab = "prompts" | "tips" | "push" | "onb";
+type Tab = "prompts";
 
 type PromptDraft = {
   question: string;
@@ -83,7 +80,6 @@ export function ContentClient({ data }: { data: ContentPayload }) {
   const [tab, setTab] = useState<Tab>("prompts");
   const [cat, setCat] = useState("All");
   const [prompts, setPrompts] = useState(data.prompts);
-  const [onboarding, setOnboarding] = useState(data.onboarding);
   const [drawer, setDrawer] = useState<string | null>(null);
   const [draft, setDraft] = useState<PromptDraft>(emptyDraft());
   const [saving, setSaving] = useState(false);
@@ -131,9 +127,7 @@ export function ContentClient({ data }: { data: ContentPayload }) {
       setPrompts((prev) =>
         prev.map((x) => (x.id === p.id ? { ...x, ...updated } : x)),
       );
-      toast(
-        next ? "Prompt is live · logged" : "Prompt hidden from the app · logged",
-      );
+      toast(next ? "Prompt is live" : "Prompt hidden from the app");
     } catch (err) {
       toast(err instanceof Error ? err.message : "Could not update prompt");
     }
@@ -183,30 +177,9 @@ export function ContentClient({ data }: { data: ContentPayload }) {
         );
       }
       setDrawer(null);
-      toast("Prompt saved · logged");
+      toast("Prompt saved");
     } catch (err) {
       toast(err instanceof Error ? err.message : "Could not save prompt");
-    } finally {
-      setSaving(false);
-    }
-  }
-
-  async function saveOnboarding() {
-    setSaving(true);
-    try {
-      const updated = await apiJson<OnboardingRow[]>(
-        "/api/admin/content/onboarding",
-        {
-          method: "PATCH",
-          body: JSON.stringify({
-            items: onboarding.map((o) => ({ id: o.id, body: o.body })),
-          }),
-        },
-      );
-      setOnboarding(updated);
-      toast("Saved · live in the app within 5 minutes · logged");
-    } catch (err) {
-      toast(err instanceof Error ? err.message : "Could not save onboarding");
     } finally {
       setSaving(false);
     }
@@ -231,9 +204,6 @@ export function ContentClient({ data }: { data: ContentPayload }) {
         onChange={setTab}
         options={[
           { value: "prompts", label: `Prompts (${prompts.length})` },
-          { value: "tips", label: "Tips & cues" },
-          { value: "push", label: "Notifications" },
-          { value: "onb", label: "Onboarding text" },
         ]}
       />
 
@@ -244,15 +214,11 @@ export function ContentClient({ data }: { data: ContentPayload }) {
               <button
                 key={c}
                 type="button"
-                className="rounded-full px-[11px] py-1.5 text-[12.5px] font-extrabold"
-                style={
+                className={`rounded-full border px-[11px] py-1.5 text-[12.5px] font-extrabold transition-colors ${
                   cat === c
-                    ? { background: "var(--navy)", color: "#fff" }
-                    : {
-                        background: "#fff",
-                        border: "1px solid var(--line)",
-                      }
-                }
+                    ? "border-blue bg-blue text-white"
+                    : "border-line bg-white"
+                }`}
                 onClick={() => setCat(c)}
               >
                 {c}
@@ -314,118 +280,6 @@ export function ContentClient({ data }: { data: ContentPayload }) {
             </Note>
           </TableWrap>
         </>
-      ) : null}
-
-      {tab === "tips" ? (
-        <Grid columns={2}>
-          {Array.from(
-            prompts
-              .filter((prompt) => prompt.is_live)
-              .reduce((byCategory, prompt) => {
-                if (!byCategory.has(prompt.category)) {
-                  byCategory.set(prompt.category, prompt);
-                }
-                return byCategory;
-              }, new Map<string, PromptRow>())
-              .values(),
-          ).map((prompt) => (
-            <Card key={prompt.category}>
-              <CardHeader title={`${prompt.category} speaking cues`} />
-              <Note className="mb-2 text-[13px] leading-normal">
-                “{prompt.question}” · First line: {prompt.opener || "—"}
-              </Note>
-              <ol className="list-inside list-decimal space-y-1 text-[13px] leading-normal">
-                {prompt.hints.map((hint, index) => (
-                  <li key={`${prompt.id}-${index}`}>{hint}</li>
-                ))}
-              </ol>
-            </Card>
-          ))}
-        </Grid>
-      ) : null}
-
-      {tab === "push" ? (
-        <Card>
-          <CardHeader
-            title="Notifications"
-            action={
-              <Button size="sm" onClick={() => toast("New notification draft")}>
-                <Icon name="plus" size={14} strokeWidth={2.6} />
-                New
-              </Button>
-            }
-          />
-          <Table>
-            <thead>
-              <Tr>
-                <Th>Message</Th>
-                <Th className="hide-m">When</Th>
-                <Th>Status</Th>
-              </Tr>
-            </thead>
-            <tbody>
-              {data.notifications.map((n) => {
-                const status = n.status;
-                const live = status.toLowerCase() === "live";
-                const scheduled = status.toLowerCase() === "scheduled";
-                return (
-                  <Tr key={n.id}>
-                    <Td>{n.message}</Td>
-                    <Td className="hide-m">{n.when_rule}</Td>
-                    <Td>
-                      <Tag
-                        style={{
-                          background: live
-                            ? "#1DB58F1f"
-                            : scheduled
-                              ? "#2E9BF01f"
-                              : "#8D9AB01f",
-                          color: live
-                            ? C.teal
-                            : scheduled
-                              ? C.sky
-                              : "#56627A",
-                        }}
-                      >
-                        {status}
-                      </Tag>
-                    </Td>
-                  </Tr>
-                );
-              })}
-            </tbody>
-          </Table>
-        </Card>
-      ) : null}
-
-      {tab === "onb" ? (
-        <Card>
-          <CardHeader
-            title="Onboarding text"
-            note={`${onboarding.length} pages`}
-          />
-          {onboarding.map((item) => (
-            <Field key={item.id} label={item.id} className="mb-3">
-              <TextArea
-                rows={2}
-                value={item.body}
-                onChange={(e) =>
-                  setOnboarding((prev) =>
-                    prev.map((o) =>
-                      o.id === item.id ? { ...o, body: e.target.value } : o,
-                    ),
-                  )
-                }
-              />
-            </Field>
-          ))}
-          <Button disabled={saving} onClick={() => void saveOnboarding()}>
-            Save changes
-          </Button>
-          <Note className="mt-2">
-            Prices shown come from the App Store and Google Play, not this text.
-          </Note>
-        </Card>
       ) : null}
 
       <Drawer

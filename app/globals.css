@@ -58,18 +58,20 @@ body {
   font-size: 14px;
 }
 
-button,
-input,
-select,
-textarea {
-  font: inherit;
-  color: inherit;
-}
+@layer base {
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
 
-button {
-  cursor: pointer;
-  border: 0;
-  background: none;
+  button {
+    cursor: pointer;
+    border: 0;
+    background: none;
+  }
 }
 
 a {

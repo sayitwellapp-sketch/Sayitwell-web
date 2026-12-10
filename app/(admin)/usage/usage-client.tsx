@@ -31,7 +31,12 @@ export function UsageClient({ data }: { data: UsagePayload }) {
   const toast = useToast();
   const { kpis, takeSeries, avgScoreSeries, goals, mostPrompts, leastPrompts } =
     current;
-  const active = Math.max(1, kpis.activeMembers);
+  const dauPercent = kpis.activeMembers
+    ? Math.round((kpis.dau / kpis.activeMembers) * 100)
+    : 0;
+  const wauPercent = kpis.activeMembers
+    ? Math.round((kpis.wau / kpis.activeMembers) * 100)
+    : 0;
   const axis = chartAxisLabels(current.days);
 
   useEffect(() => {
@@ -73,21 +78,21 @@ export function UsageClient({ data }: { data: UsagePayload }) {
         <Kpi
           label="Daily active"
           value={kpis.dau}
-          detail={`${Math.round((kpis.dau / active) * 100)}% of members`}
+          detail={`${dauPercent}% of members`}
           gradient={G.blue}
           icon="users"
         />
         <Kpi
           label="Weekly active"
           value={kpis.wau}
-          detail={`${Math.round((kpis.wau / active) * 100)}% of members`}
+          detail={`${wauPercent}% of members`}
           gradient={G.sky}
           icon="users"
         />
         <Kpi
           label="Takes today"
           value={kpis.takesToday}
-          detail="From daily metrics"
+          detail="Saved today"
           gradient={G.orange}
           icon="mic"
         />

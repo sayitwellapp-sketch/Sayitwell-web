@@ -1,109 +1,107 @@
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { AdminProfile, AdminRole } from "@/lib/types";
+import type { User } from "@supabase/supabase-js";
 
-/** Raw row from either legacy or new admin_profiles shape. */
-type RawAdminProfile = {
-  id?: string;
-  user_id?: string;
-  email: string;
-  full_name?: string | null;
-  role: string;
-  is_active?: boolean | null;
-  mfa_required?: boolean | null;
-  two_factor_enabled?: boolean | null;
-  last_seen_at?: string | null;
-  deactivated_at?: string | null;
-  created_at?: string | null;
-  updated_at?: string | null;
+type RawProfile = {
+  id: string;
+  display_name: string | null;
 };
 
-export function normalizeAdminProfile(row: RawAdminProfile): AdminProfile {
-  const userId = row.user_id ?? row.id;
-  if (!userId) {
-    throw new Error("admin_profiles row missing id");
-  }
+const ADMIN_ROLES: readonly AdminRole[] = [
+  "owner",
+  "admin",
+  "support",
+  "viewer",
+];
+
+function getAdminRole(user: User): AdminRole | null {
+  const role: unknown = user.app_metadata.admin_role;
+  return ADMIN_ROLES.find((allowedRole) => allowedRole === role) ?? null;
+}
+
+function getMetadataString(value: unknown): string | null {
+  return typeof value === "string" ? value : null;
+}
+
+function isAuthUserActive(user: User) {
+  if (user.deleted_at) return false;
+  if (!user.banned_until) return true;
+
+  const bannedUntil = Date.parse(user.banned_until);
+  return Number.isFinite(bannedUntil) && bannedUntil <= Date.now();
+}
+
+function normalizeProfile(user: User, profile: RawProfile): AdminProfile | null {
+  const role = getAdminRole(user);
+  if (!role || !user.email) return null;
+
+  const metadataName =
+    getMetadataString(user.user_metadata.display_name) ??
+    getMetadataString(user.user_metadata.full_name);
 
   return {
-    user_id: userId,
-    email: row.email,
-    full_name: row.full_name ?? "",
-    role: row.role as AdminRole,
-    is_active: row.is_active ?? true,
-    mfa_required: row.mfa_required ?? false,
-    two_factor_enabled: row.two_factor_enabled ?? false,
-    last_seen_at: row.last_seen_at ?? null,
-    deactivated_at: row.deactivated_at ?? null,
-    created_at: row.created_at ?? new Date(0).toISOString(),
-    updated_at: row.updated_at ?? row.created_at ?? new Date(0).toISOString(),
+    user_id: user.id,
+    email: user.email,
+    full_name: profile.display_name ?? metadataName ?? "",
+    role,
+    is_active: isAuthUserActive(user),
+    last_sign_in_at: user.last_sign_in_at ?? null,
+    created_at: user.created_at,
   };
 }
 
-export async function getAdminProfileByEmail(email: string) {
+export async function getAdminProfileForUser(user: User) {
+  if (!getAdminRole(user) || !user.email) return null;
+
   const admin = createAdminClient();
   const { data, error } = await admin
-    .from("admin_profiles")
-    .select("*")
-    .eq("email", email.toLowerCase())
+    .from("profiles")
+    .select("id, display_name")
+    .eq("id", user.id)
     .maybeSingle();
 
   if (error) throw error;
   if (!data) return null;
-  return normalizeAdminProfile(data as RawAdminProfile);
+  return normalizeProfile(user, data as RawProfile);
 }
 
-export async function getAdminProfileByUserId(userId: string) {
+export async function listAdminProfiles() {
   const admin = createAdminClient();
+  const perPage = 1000;
+  const users: User[] = [];
 
-  // Live schema uses `id` (= auth.users.id). Newer migration may use `user_id`.
-  const byId = await admin
-    .from("admin_profiles")
-    .select("*")
-    .eq("id", userId)
-    .maybeSingle();
+  for (let page = 1; ; page += 1) {
+    const { data, error } = await admin.auth.admin.listUsers({ page, perPage });
+    if (error) throw error;
 
-  if (!byId.error && byId.data) {
-    return normalizeAdminProfile(byId.data as RawAdminProfile);
+    users.push(...data.users);
+    if (data.users.length < perPage) break;
   }
 
-  const byUserId = await admin
-    .from("admin_profiles")
-    .select("*")
-    .eq("user_id", userId)
-    .maybeSingle();
+  const adminUsers = users.filter(
+    (user) => getAdminRole(user) !== null && user.email,
+  );
+  if (!adminUsers.length) return [];
 
-  if (byUserId.error) throw byUserId.error;
-  if (!byUserId.data) return null;
-  return normalizeAdminProfile(byUserId.data as RawAdminProfile);
-}
+  const { data, error } = await admin
+    .from("profiles")
+    .select("id, display_name")
+    .in(
+      "id",
+      adminUsers.map((user) => user.id),
+    );
 
-export async function touchAdminLastSeen(userId: string) {
-  const admin = createAdminClient();
-  const now = new Date().toISOString();
+  if (error) throw error;
 
-  const primary = await admin
-    .from("admin_profiles")
-    .update({ last_seen_at: now })
-    .eq("id", userId);
+  const profilesById = new Map(
+    ((data ?? []) as RawProfile[]).map((profile) => [profile.id, profile]),
+  );
 
-  if (!primary.error) return;
-
-  await admin
-    .from("admin_profiles")
-    .update({ last_seen_at: now })
-    .eq("user_id", userId);
-}
-
-export async function markTwoFactorEnabled(userId: string, enabled = true) {
-  const admin = createAdminClient();
-  const primary = await admin
-    .from("admin_profiles")
-    .update({ two_factor_enabled: enabled })
-    .eq("id", userId);
-
-  if (!primary.error) return;
-
-  await admin
-    .from("admin_profiles")
-    .update({ two_factor_enabled: enabled })
-    .eq("user_id", userId);
+  return adminUsers
+    .map((user) => {
+      const profile = profilesById.get(user.id);
+      return profile ? normalizeProfile(user, profile) : null;
+    })
+    .filter((profile): profile is AdminProfile => profile !== null)
+    .sort((a, b) => a.created_at.localeCompare(b.created_at));
 }

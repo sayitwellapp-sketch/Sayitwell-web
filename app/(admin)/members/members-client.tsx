@@ -1,9 +1,7 @@
 "use client";
 
-import { Icon } from "@/components/icons";
 import {
   Avatar,
-  Button,
   Card,
   Drawer,
   Grid,
@@ -55,7 +53,7 @@ export function MembersClient({ data }: { data: MembersPageData }) {
   useEffect(() => {
     let cancelled = false;
     const timeout = window.setTimeout(async () => {
-      const params = new URLSearchParams({ pageSize: "100" });
+      const params = new URLSearchParams({ pageSize: "100", test: "include" });
       if (q.trim()) params.set("q", q.trim());
       try {
         const result = await apiJson<Paginated<MemberRow>>(
@@ -87,7 +85,7 @@ export function MembersClient({ data }: { data: MembersPageData }) {
   async function toggleTest(member: MemberRow, next: boolean) {
     setSavingTest(true);
     try {
-      const updated = await apiJson<MemberRow>(
+      const updated = await apiJson<Pick<MemberRow, "id" | "is_test">>(
         `/api/admin/members/${member.id}`,
         {
           method: "PATCH",
@@ -95,7 +93,9 @@ export function MembersClient({ data }: { data: MembersPageData }) {
         },
       );
       setMembers((prev) =>
-        prev.map((m) => (m.id === member.id ? { ...m, ...updated } : m)),
+        prev.map((m) =>
+          m.id === member.id ? { ...m, is_test: updated.is_test } : m,
+        ),
       );
       toast(
         next
@@ -115,24 +115,11 @@ export function MembersClient({ data }: { data: MembersPageData }) {
       <PageHeader
         subtitle={`${list.length} shown · search by name or email`}
         actions={
-          <>
-            <SearchInput
-              value={q}
-              onChange={setQ}
-              placeholder="Search members"
-            />
-            <Button
-              variant="outline"
-              onClick={() =>
-                toast(
-                  "CSV export started (emails hidden for Viewer role)",
-                )
-              }
-            >
-              <Icon name="download" size={15} />
-              Export
-            </Button>
-          </>
+          <SearchInput
+            value={q}
+            onChange={setQ}
+            placeholder="Search members"
+          />
         }
       />
       <TableWrap>
@@ -239,28 +226,11 @@ export function MembersClient({ data }: { data: MembersPageData }) {
               <Note className="mt-1">{selected.main_goal ?? "—"}</Note>
             </Card>
             <Card className="bg-[#F7F9FC] p-3.5">
-              <div className="flex items-center gap-3">
-                <Icon name="lock" size={18} style={{ color: C.muted }} />
-                <div>
-                  <b>Recordings are locked</b>
-                  <Note>
-                    Open only if the member asks for help. Every opening is
-                    logged.
-                  </Note>
-                </div>
-              </div>
-              <Button
-                variant="outline"
-                size="sm"
-                className="mt-2.5"
-                onClick={() =>
-                  toast(
-                    "Access request logged · needs a support ticket number",
-                  )
-                }
-              >
-                Request access
-              </Button>
+              <b>Recordings</b>
+              <Note className="mt-1">
+                Recording access is unavailable in this dashboard. Only saved
+                take metadata is shown here.
+              </Note>
             </Card>
             <div className="flex items-center justify-between rounded-[14px] border border-line p-3">
               <div>
@@ -275,53 +245,9 @@ export function MembersClient({ data }: { data: MembersPageData }) {
                 }}
               />
             </div>
-            <h3 className="text-[15px] font-bold">Actions</h3>
-            <Button
-              variant="outline"
-              className="justify-start"
-              onClick={() => toast("1 free month added · logged")}
-            >
-              <Icon name="gift" size={17} style={{ color: C.teal }} />
-              Give a free month
-            </Button>
-            <Button
-              variant="outline"
-              className="justify-start"
-              onClick={() => toast("Streak restored · logged")}
-            >
-              <Icon name="flame" size={17} style={{ color: C.orange }} />
-              Restore streak (app problem)
-            </Button>
-            <Button
-              variant="outline"
-              className="justify-start"
-              onClick={() =>
-                toast("Data export emailed to the member · logged")
-              }
-            >
-              <Icon name="download" size={17} style={{ color: C.blue }} />
-              Export their data (UK GDPR request)
-            </Button>
-            <Button
-              variant="danger"
-              className="justify-start"
-              onClick={() => {
-                if (
-                  confirm(
-                    "Delete this account and all recordings? This cannot be undone.",
-                  )
-                ) {
-                  setSelectedId(null);
-                  toast("Account deleted · logged");
-                }
-              }}
-            >
-              <Icon name="trash" size={17} style={{ color: "#C2401F" }} />
-              Delete account and recordings
-            </Button>
             <Note>
-              Subscriptions are cancelled or refunded by the member in Apple,
-              Google or Stripe. Changes here never charge anyone.
+              Subscription changes, data exports, streak restoration, and
+              account deletion need workflows that are not configured here.
             </Note>
           </>
         ) : null}

@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
+import { Button } from "@/components/ui/button";
 import { Field, TextInput } from "@/components/ui/field";
 
 export function LoginForm() {
@@ -63,13 +64,13 @@ export function LoginForm() {
           {error}
         </div>
       ) : null}
-      <button
+      <Button
         type="submit"
         disabled={loading}
-        className="inline-flex items-center justify-center rounded-xl bg-blue px-3.5 py-[13px] text-[13.5px] font-extrabold text-white disabled:opacity-60"
+        className="w-full py-[13px]"
       >
         {loading ? "Signing in…" : "Sign in"}
-      </button>
+      </Button>
     </form>
   );
 }
