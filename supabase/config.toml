@@ -1,0 +1,8 @@
+# Minimal Supabase CLI config for migrations against the shared project.
+# Project ref comes from `supabase link` or the dashboard URL.
+
+[db]
+major_version = 15
+
+[db.migrations]
+schema_paths = []

@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+:root {
+  --navy: #061433;
+  --blue: #003cfa;
+  --blue2: #3d74ff;
+  --sky: #2e9bf0;
+  --teal: #0b7f6b;
+  --green: #1db58f;
+  --coral: #ff6b4a;
+  --orange: #ff8a4c;
+  --amber: #ffb547;
+  --purple: #7b5cf0;
+  --purple2: #4b33c9;
+  --ground: #f3f6fb;
+  --line: #e1e8f1;
+  --muted: #56627a;
+  --soft: #8d9ab0;
+  --background: var(--ground);
+  --foreground: var(--navy);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-navy: var(--navy);
+  --color-blue: var(--blue);
+  --color-blue2: var(--blue2);
+  --color-sky: var(--sky);
+  --color-teal: var(--teal);
+  --color-green: var(--green);
+  --color-coral: var(--coral);
+  --color-orange: var(--orange);
+  --color-amber: var(--amber);
+  --color-purple: var(--purple);
+  --color-purple2: var(--purple2);
+  --color-ground: var(--ground);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --color-soft: var(--soft);
+  --font-sans: var(--font-inter);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--ground);
+  color: var(--navy);
+  font-family: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  font-size: 14px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  background: none;
+}
+
+a {
+  text-decoration: none;
+}
+
+.hide-m {
+  display: table-cell;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+@media (max-width: 900px) {
+  .hide-m {
+    display: none !important;
+  }
+}

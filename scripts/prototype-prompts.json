@@ -1,0 +1,2027 @@
+[
+  {
+    "id": "p1",
+    "question": "So, what do you do?",
+    "category": "Networking",
+    "level": 1,
+    "seconds": 30,
+    "opener": "In one line, I help…",
+    "hints": [
+      "What you do, in one line",
+      "Who it helps and why",
+      "One quick example",
+      "Ask them back"
+    ],
+    "model_answer": "I help small teams run meetings that end with decisions. Most teams lose an hour a week to meetings that drift, so I give them a simple structure. Last month one team cut their weekly meeting in half. What about you?"
+  },
+  {
+    "id": "p2",
+    "question": "How was your weekend?",
+    "category": "Everyday",
+    "level": 1,
+    "seconds": 30,
+    "opener": "Honestly, the best bit was…",
+    "hints": [
+      "The best moment",
+      "Why it stood out",
+      "One detail",
+      "Ask them back"
+    ],
+    "model_answer": "Honestly, the best bit was Sunday morning. I finally switched my phone off, so it felt like a proper rest. I walked by the river for two hours. How about yours?"
+  },
+  {
+    "id": "p3",
+    "question": "Tell me about yourself.",
+    "category": "Interviews",
+    "level": 2,
+    "seconds": 30,
+    "opener": "The short version is…",
+    "hints": [
+      "Who you are now",
+      "One past highlight",
+      "Why it matters here",
+      "Why you’re here"
+    ],
+    "model_answer": "The short version is: I’m a project coordinator who loves making messy work run smoothly. Last year I led our office move without a single missed deadline. That’s exactly why this operations role excites me."
+  },
+  {
+    "id": "p4",
+    "question": "What did you think of the proposal?",
+    "category": "Meetings",
+    "level": 2,
+    "seconds": 30,
+    "opener": "Overall, I liked it, because…",
+    "hints": [
+      "Clear verdict first",
+      "Your main reason",
+      "One example from it",
+      "What should happen next"
+    ],
+    "model_answer": "Overall, I liked it, because it finally gives customers one place to get help. The pilot data showed fewer repeat calls. So I’d suggest we approve it and review in three months."
+  },
+  {
+    "id": "p5",
+    "question": "Can you explain how that works?",
+    "category": "Everyday",
+    "level": 3,
+    "seconds": 45,
+    "opener": "Think of it like…",
+    "hints": [
+      "The point in plain words",
+      "One comparison",
+      "A simple example",
+      "What it means for them"
+    ],
+    "model_answer": "Think of it like a library card for your money. The app keeps your spending in one place, so you see everything at once. For example, all your subscriptions show up together. Which means you can cancel the ones you forgot about."
+  },
+  {
+    "id": "p6",
+    "question": "Where are we on this project?",
+    "category": "Meetings",
+    "level": 2,
+    "seconds": 30,
+    "opener": "We’re on track, with one risk…",
+    "hints": [
+      "Status in one line",
+      "The one blocker",
+      "What you’re doing about it",
+      "What you need from them"
+    ],
+    "model_answer": "We’re on track, with one risk: the supplier is late on parts. I’ve already lined up a backup option. So what I need from you is a yes to use it if they miss Friday."
+  },
+  {
+    "id": "p7",
+    "question": "What are the numbers on that?",
+    "category": "Meetings",
+    "level": 3,
+    "seconds": 30,
+    "opener": "I don’t have the exact figure, but…",
+    "hints": [
+      "Admit the gap",
+      "What you do know",
+      "Why it’s enough for now",
+      "When you’ll follow up"
+    ],
+    "model_answer": "I don’t have the exact figure, but I know it’s roughly double last quarter, because the March report showed the jump. I’ll confirm the exact number by end of day."
+  },
+  {
+    "id": "p8",
+    "question": "Could you take this on by Friday?",
+    "category": "Difficult",
+    "level": 3,
+    "seconds": 45,
+    "opener": "I want to help, and here’s what I can do…",
+    "hints": [
+      "A clear, kind no",
+      "Why",
+      "A real alternative",
+      "The next step"
+    ],
+    "model_answer": "I want to help, and I can’t do it well by Friday, because the client report is due the same day. What I can do is take it on Monday and have it to you by Wednesday. Does that work?"
+  },
+  {
+    "id": "p9",
+    "question": "Why did this go wrong?",
+    "category": "Difficult",
+    "level": 4,
+    "seconds": 60,
+    "opener": "Fair question. The main cause was…",
+    "hints": [
+      "The main cause",
+      "What led to it",
+      "Own your part",
+      "The fix going forward"
+    ],
+    "model_answer": "Fair question. The main cause was that we skipped the final check to hit the deadline. That was my call, and I own it. From now on, nothing ships without the check, which means this won’t happen again."
+  },
+  {
+    "id": "p10",
+    "question": "I think we should just go ahead. Agreed?",
+    "category": "Meetings",
+    "level": 4,
+    "seconds": 45,
+    "opener": "I see why, and I’d push back on one thing…",
+    "hints": [
+      "What you agree with",
+      "The one point against",
+      "Why it matters",
+      "Suggest a next step"
+    ],
+    "model_answer": "I see why, and I’d push back on one thing: we haven’t tested it with real customers. If it fails at launch, we lose their trust. So I’d suggest a one-week test first, then we go ahead."
+  },
+  {
+    "id": "p11",
+    "question": "Why should we back your idea?",
+    "category": "Pitching",
+    "level": 3,
+    "seconds": 60,
+    "opener": "Because it solves…",
+    "hints": [
+      "The idea in one line",
+      "The problem it solves",
+      "Proof it works",
+      "What you’re asking for"
+    ],
+    "model_answer": "Because it solves the one complaint we hear most: customers waiting days for replies. A simple chat button answers the common questions instantly. In our trial, replies went from two days to two minutes. So I’m asking for six weeks to roll it out."
+  },
+  {
+    "id": "p12",
+    "question": "Pitch an idea and explain who it would help.",
+    "category": "Pitching",
+    "level": 2,
+    "seconds": 60,
+    "opener": "My idea is… and it helps…",
+    "hints": [
+      "The idea",
+      "Who it helps",
+      "One example",
+      "What should happen next"
+    ],
+    "model_answer": "My idea is a ten-minute Friday wins meeting, and it helps new starters most. They rarely hear what’s going well. Last term, one shout-out kept a new hire from leaving. So let’s try it for a month."
+  },
+  {
+    "id": "p13",
+    "question": "What’s your biggest weakness?",
+    "category": "Interviews",
+    "level": 3,
+    "seconds": 45,
+    "opener": "Honestly, it’s…",
+    "hints": [
+      "Name it honestly",
+      "Why it happens",
+      "What you’re doing about it",
+      "Show the progress"
+    ],
+    "model_answer": "Honestly, it’s saying yes to too much, because I like helping. I now block my week on Monday and say no to anything that doesn’t fit. Which means I deliver what I promise, on time."
+  },
+  {
+    "id": "p14",
+    "question": "Can I get your quick opinion on this?",
+    "category": "Everyday",
+    "level": 1,
+    "seconds": 30,
+    "opener": "Quick answer: yes, because…",
+    "hints": [
+      "Your view in one line",
+      "Your main reason",
+      "One example",
+      "What you’d do"
+    ],
+    "model_answer": "Quick answer: yes, because it’s much clearer than the old version. The headline now tells people what to do. I’d just move the button higher."
+  },
+  {
+    "id": "p15",
+    "question": "How do you handle pressure?",
+    "category": "Interviews",
+    "level": 3,
+    "seconds": 45,
+    "opener": "I break it down…",
+    "hints": [
+      "Your approach in one line",
+      "Why it works",
+      "A real example",
+      "What it means for this role"
+    ],
+    "model_answer": "I break it down into the next small step, because pressure shrinks when the step is clear. During our system outage I listed three fixes and worked through them in order. So in this role, you’d get calm, not panic."
+  },
+  {
+    "id": "p16",
+    "question": "Thanks for coming. Any final thoughts?",
+    "category": "Meetings",
+    "level": 2,
+    "seconds": 30,
+    "opener": "One thing to take away…",
+    "hints": [
+      "One takeaway",
+      "Why it matters",
+      "A quick reminder",
+      "The next step"
+    ],
+    "model_answer": "One thing to take away: we’re all agreed on the launch date. That matters because everything else depends on it. So let’s each send our updates by Thursday."
+  },
+  {
+    "id": "p17",
+    "question": "What do you think?",
+    "category": "Confidence",
+    "level": 1,
+    "seconds": 30,
+    "opener": "I’d go with…, because…",
+    "hints": [
+      "Your view in one line",
+      "Your main reason",
+      "One example",
+      "What you’d do next"
+    ],
+    "model_answer": "I’d go with option two, because it saves us a week. We saw the same thing on the last project. So let’s start with that on Monday."
+  },
+  {
+    "id": "p18",
+    "question": "Can you introduce yourself to the group?",
+    "category": "Confidence",
+    "level": 2,
+    "seconds": 30,
+    "opener": "Hi, I’m… and I…",
+    "hints": [
+      "Your name and what you do",
+      "Why you’re here",
+      "One fun or useful detail",
+      "Invite them in"
+    ],
+    "model_answer": "Hi, I’m Sam and I look after customer support. I’m here because our teams overlap more than we realise. Fun fact: I’ve answered over ten thousand customer emails. Grab me after if you ever need a customer’s view."
+  },
+  {
+    "id": "p19",
+    "question": "Can you share your view on this before we decide?",
+    "category": "Confidence",
+    "level": 3,
+    "seconds": 45,
+    "opener": "My view is…",
+    "hints": [
+      "Your view, clearly",
+      "Why",
+      "One example",
+      "What should happen next"
+    ],
+    "model_answer": "My view is that we should wait a week. We haven’t heard from customers yet, and last time that cost us. So let’s run a quick survey and decide next Friday."
+  },
+  {
+    "id": "p20",
+    "question": "Any questions or thoughts before we wrap up?",
+    "category": "Confidence",
+    "level": 2,
+    "seconds": 30,
+    "opener": "One thought…",
+    "hints": [
+      "One clear thought",
+      "Why it matters",
+      "A quick example",
+      "A question or next step"
+    ],
+    "model_answer": "One thought: we haven’t agreed who owns the follow-up. That matters because it’s what slipped last time. Could we name an owner now?"
+  },
+  {
+    "id": "p21",
+    "question": "What brings you here today?",
+    "category": "Networking",
+    "level": 1,
+    "seconds": 30,
+    "opener": "I’m here to…",
+    "hints": [
+      "Why you came",
+      "What you hope to get",
+      "One detail about you",
+      "Ask them back"
+    ],
+    "model_answer": "I’m here to meet people working on community projects. I run a small youth mentoring scheme and we’re looking for partners. What brought you here?"
+  },
+  {
+    "id": "p22",
+    "question": "What are you working on at the moment?",
+    "category": "Networking",
+    "level": 2,
+    "seconds": 45,
+    "opener": "Right now, I’m…",
+    "hints": [
+      "The project in one line",
+      "Why it matters",
+      "One result so far",
+      "Ask them back"
+    ],
+    "model_answer": "Right now, I’m building a speaking app that helps people answer on the spot. It matters because so many smart people freeze. Our first users are already rambling less. What are you working on?"
+  },
+  {
+    "id": "p23",
+    "question": "So how do you two know each other?",
+    "category": "Networking",
+    "level": 1,
+    "seconds": 30,
+    "opener": "We met…",
+    "hints": [
+      "How you met",
+      "Why you clicked",
+      "One quick story",
+      "Bring them in"
+    ],
+    "model_answer": "We met on a training course five years ago. We were the only two who asked questions, so we ended up working together. Have you done any courses with them?"
+  },
+  {
+    "id": "p24",
+    "question": "I’m not happy with how this went. What happened?",
+    "category": "Difficult",
+    "level": 4,
+    "seconds": 60,
+    "opener": "You’re right to ask. What happened was…",
+    "hints": [
+      "Acknowledge and answer",
+      "The main cause",
+      "Own your part",
+      "The fix and next step"
+    ],
+    "model_answer": "You’re right to ask. What happened was we missed the handover, because I didn’t confirm the new date. That’s on me. I’ve set up a shared checklist so it can’t happen again, and I’ll update you on Friday."
+  },
+  {
+    "id": "p25",
+    "question": "Can you cover my shift this weekend?",
+    "category": "Difficult",
+    "level": 2,
+    "seconds": 30,
+    "opener": "I can’t this weekend, but…",
+    "hints": [
+      "A clear, kind no",
+      "Why",
+      "An alternative",
+      "Leave it open"
+    ],
+    "model_answer": "I can’t this weekend, because I’ve got family visiting. I could swap with you next Saturday instead. Would that help?"
+  },
+  {
+    "id": "p26",
+    "question": "Give me the elevator pitch.",
+    "category": "Pitching",
+    "level": 3,
+    "seconds": 30,
+    "opener": "In one line: we help…",
+    "hints": [
+      "What it is, in one line",
+      "The problem it solves",
+      "Proof",
+      "The ask"
+    ],
+    "model_answer": "In one line: we help nervous speakers answer clearly on the spot. Most people ramble under pressure. Our users cut their filler words in a week. We’d love you to try it."
+  },
+  {
+    "id": "p27",
+    "question": "What problem does this actually solve?",
+    "category": "Pitching",
+    "level": 3,
+    "seconds": 45,
+    "opener": "It solves…",
+    "hints": [
+      "The problem in one line",
+      "Who has it",
+      "A real example",
+      "What changes for them"
+    ],
+    "model_answer": "It solves the twenty minutes managers lose chasing updates every day. Every team lead we spoke to has the problem. One team got back two hours a week. Which means managers can actually manage."
+  },
+  {
+    "id": "i1",
+    "question": "Why do you want this job?",
+    "category": "Interviews",
+    "level": 2,
+    "seconds": 45,
+    "opener": "Because…",
+    "hints": [
+      "Your main reason",
+      "Why it matters to you",
+      "One example from your past",
+      "What you’d bring"
+    ],
+    "model_answer": "Because I want to build things customers actually use. In my last role I loved turning feedback into fixes. That’s exactly what this team does, and I’d bring three years of doing it."
+  },
+  {
+    "id": "i2",
+    "question": "Tell me about a time you solved a problem.",
+    "category": "Interviews",
+    "level": 3,
+    "seconds": 60,
+    "opener": "A good example is when…",
+    "hints": [
+      "The problem in one line",
+      "What you did, in order",
+      "The result, with a number",
+      "What it shows about you"
+    ],
+    "model_answer": "A good example is when our bookings dropped by a third. I called ten customers, found the form was confusing, and simplified it to three fields. Bookings recovered within two weeks. It showed me to ask before guessing."
+  },
+  {
+    "id": "i3",
+    "question": "Where do you see yourself in five years?",
+    "category": "Interviews",
+    "level": 2,
+    "seconds": 45,
+    "opener": "In five years, I’d like to…",
+    "hints": [
+      "Your goal in one line",
+      "Why it matters",
+      "How this role helps",
+      "What it means for them"
+    ],
+    "model_answer": "In five years, I’d like to be leading a small team. I love helping people grow. This role gives me the projects to get there, which means you’d get someone invested in staying."
+  },
+  {
+    "id": "i4",
+    "question": "Why should we hire you?",
+    "category": "Interviews",
+    "level": 3,
+    "seconds": 45,
+    "opener": "Because I can…",
+    "hints": [
+      "Your strongest reason",
+      "Proof",
+      "One example",
+      "The value to them"
+    ],
+    "model_answer": "Because I can get messy projects back on track. I’ve done it three times in two years. My last one launched a month early. So you’d get results quickly, not just effort."
+  },
+  {
+    "id": "i5",
+    "question": "Do you have any questions for us?",
+    "category": "Interviews",
+    "level": 1,
+    "seconds": 30,
+    "opener": "Yes, one…",
+    "hints": [
+      "One good question",
+      "Why you’re asking",
+      "What you’d do with the answer",
+      "Thank them"
+    ],
+    "model_answer": "Yes, one: what does success look like in the first ninety days? I ask because I like to start with clear goals. Thank you for your time today."
+  },
+  {
+    "id": "m1",
+    "question": "Can you give us a quick update?",
+    "category": "Meetings",
+    "level": 1,
+    "seconds": 30,
+    "opener": "Quick update: …",
+    "hints": [
+      "Status in one line",
+      "The key detail",
+      "Any risk",
+      "What happens next"
+    ],
+    "model_answer": "Quick update: we’re ahead of schedule. Testing finished on Tuesday. The only risk is holiday cover. Next step is the launch email on Monday."
+  },
+  {
+    "id": "m2",
+    "question": "What do you need from us?",
+    "category": "Meetings",
+    "level": 2,
+    "seconds": 30,
+    "opener": "One thing:…",
+    "hints": [
+      "The one thing you need",
+      "Why",
+      "By when",
+      "Thank them"
+    ],
+    "model_answer": "One thing: a decision on the budget by Thursday. Without it, we can’t book the venue. If we have it by then, we stay on track. Thanks, everyone."
+  },
+  {
+    "id": "m3",
+    "question": "Who should own this?",
+    "category": "Meetings",
+    "level": 3,
+    "seconds": 30,
+    "opener": "I think Priya should own it, because…",
+    "hints": [
+      "Your recommendation",
+      "Why that person",
+      "How you’ll support",
+      "Confirm next step"
+    ],
+    "model_answer": "Priya should own it, because she built the original version. I’ll support with the data each week. Priya, are you happy to take it?"
+  },
+  {
+    "id": "pi1",
+    "question": "How is this different from what’s already out there?",
+    "category": "Pitching",
+    "level": 3,
+    "seconds": 45,
+    "opener": "The difference is…",
+    "hints": [
+      "The difference in one line",
+      "Why it matters",
+      "Proof",
+      "What it means for them"
+    ],
+    "model_answer": "The difference is speed: ours sets up in five minutes, not five days. Busy teams won’t wait a week. Our pilot users were live before lunch. So you start getting value on day one."
+  },
+  {
+    "id": "pi2",
+    "question": "Who is this actually for?",
+    "category": "Pitching",
+    "level": 2,
+    "seconds": 30,
+    "opener": "It’s for…",
+    "hints": [
+      "Who, specifically",
+      "Their problem",
+      "An example person",
+      "Why now"
+    ],
+    "model_answer": "It’s for new managers in their first year. They’re thrown in without training. Think of Sam, promoted last month and drowning. They need this now, not after their first bad review."
+  },
+  {
+    "id": "pi3",
+    "question": "What happens if we don’t do this?",
+    "category": "Pitching",
+    "level": 4,
+    "seconds": 45,
+    "opener": "If we don’t,…",
+    "hints": [
+      "The cost of doing nothing",
+      "Why it matters",
+      "An example",
+      "The decision you want"
+    ],
+    "model_answer": "If we don’t, we keep losing about ten customers a month to slow replies. That adds up to a whole team’s salary each year. Last month alone we lost two big accounts. So I’d ask for a yes today."
+  },
+  {
+    "id": "pi4",
+    "question": "What will it cost, and is it worth it?",
+    "category": "Pitching",
+    "level": 4,
+    "seconds": 60,
+    "opener": "It costs…, and it pays back in…",
+    "hints": [
+      "The cost, plainly",
+      "The return",
+      "Proof",
+      "The ask"
+    ],
+    "model_answer": "It costs twelve thousand pounds, and it pays back in six months. It saves each agent an hour a day. The pilot team proved the saving. So I’m asking for approval to start in January."
+  },
+  {
+    "id": "e1",
+    "question": "What did you think of the film?",
+    "category": "Everyday",
+    "level": 1,
+    "seconds": 30,
+    "opener": "Honestly, I loved…",
+    "hints": [
+      "Your verdict",
+      "Your main reason",
+      "A favourite moment",
+      "Ask them back"
+    ],
+    "model_answer": "Honestly, I loved it, mostly because of the ending. The last ten minutes made me see the whole film differently. What did you make of it?"
+  },
+  {
+    "id": "e2",
+    "question": "Where should we eat tonight?",
+    "category": "Everyday",
+    "level": 1,
+    "seconds": 30,
+    "opener": "Let’s go to…",
+    "hints": [
+      "Your pick",
+      "Why",
+      "One detail",
+      "Check with them"
+    ],
+    "model_answer": "Let’s go to the Thai place on the corner. It’s quick and it’s quiet enough to talk. Their green curry is brilliant. Does that work for you?"
+  },
+  {
+    "id": "e3",
+    "question": "How’s work going?",
+    "category": "Everyday",
+    "level": 1,
+    "seconds": 30,
+    "opener": "Busy, but good:…",
+    "hints": [
+      "How it’s going",
+      "Why",
+      "One example",
+      "Ask them back"
+    ],
+    "model_answer": "Busy, but good: we’re launching something next week. It’s the project I’ve been on all year. Yesterday we finally got sign-off. How about you?"
+  },
+  {
+    "id": "e4",
+    "question": "Can you recommend a good book?",
+    "category": "Everyday",
+    "level": 1,
+    "seconds": 30,
+    "opener": "Yes, read…",
+    "hints": [
+      "The book",
+      "Why",
+      "One detail",
+      "Why they’d like it"
+    ],
+    "model_answer": "Yes, read Atomic Habits. It made small changes feel doable. I started a five-minute habit and kept it for a year. You’d like it, since you’re always trying new routines."
+  },
+  {
+    "id": "e5",
+    "question": "What do you do for fun?",
+    "category": "Everyday",
+    "level": 1,
+    "seconds": 30,
+    "opener": "Mostly…",
+    "hints": [
+      "Your main thing",
+      "Why you love it",
+      "A recent example",
+      "Ask them back"
+    ],
+    "model_answer": "Mostly I cook. It’s the one time I switch my phone off. Last weekend I made fresh pasta for the first time. What do you do to switch off?"
+  },
+  {
+    "id": "d1",
+    "question": "Why weren’t you at the meeting?",
+    "category": "Difficult",
+    "level": 3,
+    "seconds": 30,
+    "opener": "You’re right, I missed it, because…",
+    "hints": [
+      "Acknowledge it",
+      "The honest reason",
+      "Own it",
+      "How you’ll catch up"
+    ],
+    "model_answer": "You’re right, I missed it, because I double-booked myself. That’s on me. I’ve read the notes, and I’ll send my input by two o’clock."
+  },
+  {
+    "id": "d2",
+    "question": "I don’t think this work is good enough.",
+    "category": "Difficult",
+    "level": 4,
+    "seconds": 45,
+    "opener": "Thanks for being direct. What would good look like?",
+    "hints": [
+      "Stay calm, thank them",
+      "Ask or name the gap",
+      "Own your part",
+      "Agree the next step"
+    ],
+    "model_answer": "Thanks for being direct. I can see the analysis section is thin. That’s fair. I’ll add the customer data and send a new version by Thursday. Does that cover it?"
+  },
+  {
+    "id": "d3",
+    "question": "Why did this go over budget?",
+    "category": "Difficult",
+    "level": 4,
+    "seconds": 45,
+    "opener": "It went over because…",
+    "hints": [
+      "The main cause",
+      "What led to it",
+      "What you’ve done",
+      "What happens next"
+    ],
+    "model_answer": "It went over because the supplier raised prices mid-project. We didn’t have a fixed-price contract, which I should have pushed for. I’ve now agreed fixed prices for phase two, so it won’t happen again."
+  },
+  {
+    "id": "d4",
+    "question": "Can I borrow some money?",
+    "category": "Difficult",
+    "level": 3,
+    "seconds": 30,
+    "opener": "I’d like to help, but…",
+    "hints": [
+      "A kind, clear answer",
+      "Why",
+      "What you can do",
+      "Keep the door open"
+    ],
+    "model_answer": "I’d like to help, but I can’t lend money right now, because I’m saving for a move. What I can do is help you look at options this weekend. Shall we?"
+  },
+  {
+    "id": "n1",
+    "question": "How did you get into your line of work?",
+    "category": "Networking",
+    "level": 2,
+    "seconds": 45,
+    "opener": "Almost by accident:…",
+    "hints": [
+      "The short story",
+      "The turning point",
+      "What you love now",
+      "Ask them back"
+    ],
+    "model_answer": "Almost by accident: I started answering customer emails to pay rent. Then I realised I loved fixing problems. Now I lead the whole support team. How did you get into yours?"
+  },
+  {
+    "id": "n2",
+    "question": "What’s the best part of your job?",
+    "category": "Networking",
+    "level": 1,
+    "seconds": 30,
+    "opener": "The best part is…",
+    "hints": [
+      "The best part",
+      "Why",
+      "A recent example",
+      "Ask them back"
+    ],
+    "model_answer": "The best part is seeing people get it. When a nervous speaker nails an answer, it’s brilliant. Yesterday someone aced an interview after a week of practice. What’s yours?"
+  },
+  {
+    "id": "n3",
+    "question": "What are you hoping to do next?",
+    "category": "Networking",
+    "level": 2,
+    "seconds": 45,
+    "opener": "Next, I’m hoping to…",
+    "hints": [
+      "Your next goal",
+      "Why",
+      "What you’re doing about it",
+      "Ask for help or ask back"
+    ],
+    "model_answer": "Next, I’m hoping to move into product. I love the customer side and want to shape what we build. I’m doing a course now. Do you know anyone in product I should talk to?"
+  },
+  {
+    "id": "n4",
+    "question": "Who would be good for me to meet here?",
+    "category": "Networking",
+    "level": 1,
+    "seconds": 30,
+    "opener": "You should meet…",
+    "hints": [
+      "Who",
+      "Why them",
+      "What you know about them",
+      "Offer to introduce"
+    ],
+    "model_answer": "You should meet Jade by the window. She runs the startup programme you mentioned. She’s really approachable. Want me to introduce you?"
+  },
+  {
+    "id": "c1",
+    "question": "Would you like to say a few words?",
+    "category": "Confidence",
+    "level": 3,
+    "seconds": 45,
+    "opener": "Thank you. Just one thing…",
+    "hints": [
+      "One message",
+      "Why it matters",
+      "A short story",
+      "End warmly"
+    ],
+    "model_answer": "Thank you. Just one thing: this team made a hard year feel easy. When we lost the big client, nobody blamed anyone; we just fixed it. So thank you, all of you."
+  },
+  {
+    "id": "c2",
+    "question": "Can you present this to the team?",
+    "category": "Confidence",
+    "level": 3,
+    "seconds": 60,
+    "opener": "Here’s the headline:…",
+    "hints": [
+      "The headline",
+      "Why it matters",
+      "One example or number",
+      "What you want them to do"
+    ],
+    "model_answer": "Here’s the headline: we can halve our response time. Customers wait two days for replies right now. A simple triage rule cut it to one day in our test. So I’d like us to adopt it from Monday."
+  },
+  {
+    "id": "c3",
+    "question": "What’s your opinion on the new plan?",
+    "category": "Confidence",
+    "level": 2,
+    "seconds": 45,
+    "opener": "I support it, with one change:…",
+    "hints": [
+      "Your position",
+      "Why",
+      "One example",
+      "Your suggestion"
+    ],
+    "model_answer": "I support it, with one change: start with one team first. A big-bang rollout is risky. Our last rollout taught us that. So let’s pilot with sales, then expand."
+  },
+  {
+    "id": "f1",
+    "question": "You’re annoyed I cancelled, aren’t you?",
+    "category": "Feelings",
+    "level": 2,
+    "seconds": 45,
+    "opener": "Honestly, I felt…",
+    "hints": [
+      "Name the feeling",
+      "What happened",
+      "Own it: “I felt”, not “you always”",
+      "Ask for what you need"
+    ],
+    "model_answer": "Honestly, I felt let down when you cancelled tonight. I’d cleared my evening, and it’s the third time this month. I’d rather tell you than go quiet. Can we pick a day this week that works for us both?"
+  },
+  {
+    "id": "f2",
+    "question": "You’ve been quiet all evening. What’s up?",
+    "category": "Feelings",
+    "level": 2,
+    "seconds": 45,
+    "opener": "I’ve been feeling…",
+    "hints": [
+      "Name the feeling",
+      "What’s behind it",
+      "Own it",
+      "What would help"
+    ],
+    "model_answer": "I’ve been feeling a bit left out. Everyone made plans for Saturday in the group chat, and nobody asked me. I know it probably wasn’t on purpose, but it stung. Could you include me next time?"
+  },
+  {
+    "id": "f3",
+    "question": "Why are you upset with me?",
+    "category": "Feelings",
+    "level": 3,
+    "seconds": 45,
+    "opener": "I’m upset because…",
+    "hints": [
+      "The feeling, plainly",
+      "The moment it happened",
+      "Own it without blame",
+      "What you’d like next time"
+    ],
+    "model_answer": "I’m upset because I felt brushed off earlier. When I was telling you about my interview, you were on your phone. I’m not saying you don’t care, it just felt that way. Could we put phones away when we talk properly?"
+  },
+  {
+    "id": "f4",
+    "question": "Is everything okay between us?",
+    "category": "Feelings",
+    "level": 3,
+    "seconds": 60,
+    "opener": "Mostly, yes, and there’s one thing…",
+    "hints": [
+      "Where you stand",
+      "The one thing",
+      "Own your part too",
+      "A step forward"
+    ],
+    "model_answer": "Mostly, yes, and there’s one thing I want to be honest about. Lately I’ve felt like I’m the one always making plans. I might not have said it before, and that’s on me. Could you take the lead on the next one?"
+  },
+  {
+    "id": "f5",
+    "question": "How did that comment make you feel?",
+    "category": "Feelings",
+    "level": 3,
+    "seconds": 45,
+    "opener": "Honestly, it hurt, because…",
+    "hints": [
+      "Name the feeling",
+      "Why it landed that way",
+      "Own it",
+      "What you need"
+    ],
+    "model_answer": "Honestly, it hurt, because it was in front of everyone. A joke about my job felt like a dig at something I’m proud of. I know you didn’t mean it that way. I’d just like you to say it to me privately next time."
+  },
+  {
+    "id": "f6",
+    "question": "Tell your partner you need more support right now.",
+    "category": "Feelings",
+    "level": 3,
+    "seconds": 60,
+    "opener": "I need to tell you something…",
+    "hints": [
+      "The feeling and the need",
+      "Why now",
+      "Own it: ask, don’t accuse",
+      "A specific request"
+    ],
+    "model_answer": "I need to tell you something: I’m feeling stretched thin. Work’s been heavy and I’m doing most of the evenings with the kids. I’m not blaming you, I just haven’t said it. Could you take bedtime on weeknights for a while?"
+  },
+  {
+    "id": "f7",
+    "question": "Tell a parent how something from the past affected you.",
+    "category": "Feelings",
+    "level": 4,
+    "seconds": 60,
+    "opener": "There’s something I’ve wanted to say…",
+    "hints": [
+      "The feeling",
+      "What happened",
+      "Own it gently",
+      "What you hope for now"
+    ],
+    "model_answer": "There’s something I’ve wanted to say for a while. When you missed my graduation, I felt like it didn’t matter to you. I’ve carried that, and I’d rather be honest than let it sit between us. Can we talk about it properly this weekend?"
+  },
+  {
+    "id": "f8",
+    "question": "Thank someone for being there for you.",
+    "category": "Feelings",
+    "level": 1,
+    "seconds": 30,
+    "opener": "I wanted to say thank you…",
+    "hints": [
+      "The feeling: gratitude",
+      "What they did",
+      "Own it: say it fully",
+      "What it meant"
+    ],
+    "model_answer": "I wanted to say thank you for last month. You checked in on me every day when things were hard. I don’t say it enough, and I mean it. It honestly got me through."
+  },
+  {
+    "id": "c4",
+    "question": "Can you explain your decision?",
+    "category": "Confidence",
+    "level": 3,
+    "seconds": 45,
+    "opener": "I chose…, because…",
+    "hints": [
+      "The decision",
+      "The main reason",
+      "The evidence",
+      "What happens next"
+    ],
+    "model_answer": "I chose the cheaper supplier, because their quality scores were the same. I checked three months of delivery data. We save four thousand pounds. I’ll review it again in three months."
+  },
+  {
+    "id": "s1",
+    "question": "Tell me about a time you surprised yourself.",
+    "category": "Storytelling",
+    "level": 2,
+    "seconds": 45,
+    "opener": "There was a moment last year when…",
+    "hints": [
+      "The point of the story",
+      "Set the scene, then the turn",
+      "One vivid detail and how it felt",
+      "The lesson for them"
+    ],
+    "model_answer": "There was a moment last year when I realised I was braver than I thought. My manager was off sick, and I had to present to the board instead. My hands were shaking as I clicked the first slide. They signed off the budget, and I learned that being ready matters more than feeling ready."
+  },
+  {
+    "id": "s2",
+    "question": "What’s the funniest thing that’s happened to you at work?",
+    "category": "Storytelling",
+    "level": 1,
+    "seconds": 45,
+    "opener": "So, picture this…",
+    "hints": [
+      "The point: why it’s funny",
+      "Set-up, then the moment",
+      "The detail that makes it",
+      "The punchline"
+    ],
+    "model_answer": "So, picture this: my first day, a big client call, and I’m on mute the whole time. I gave what I thought was a brilliant ten-minute introduction. When I finally unmuted, the client said, “We’ll take your word for it.” I now check my mute button like my life depends on it."
+  },
+  {
+    "id": "s3",
+    "question": "Tell us about the best day of your life.",
+    "category": "Storytelling",
+    "level": 1,
+    "seconds": 45,
+    "opener": "The best day of my life was…",
+    "hints": [
+      "The day, in one line",
+      "What happened, in order",
+      "One detail you’ll never forget",
+      "What it means to you now"
+    ],
+    "model_answer": "The best day of my life was the day my daughter was born. It was a long night, and the sun was coming up as she arrived. I remember the nurse humming as she handed her to me. It taught me that the best things are worth every hard hour."
+  },
+  {
+    "id": "s4",
+    "question": "Tell a story that shows who you are.",
+    "category": "Storytelling",
+    "level": 3,
+    "seconds": 60,
+    "opener": "One story says a lot about me…",
+    "hints": [
+      "What the story shows about you",
+      "The situation and the turn",
+      "The moment you chose",
+      "What it says about you"
+    ],
+    "model_answer": "One story says a lot about me. At sixteen, I worked in a café, and a customer left their wallet behind with three hundred pounds in it. I ran four streets in the rain to find them. They tried to give me twenty pounds, and I said no. I’ve always believed doing the right thing is its own reward."
+  },
+  {
+    "id": "s5",
+    "question": "Tell me about a challenge you overcame.",
+    "category": "Storytelling",
+    "level": 3,
+    "seconds": 60,
+    "opener": "The hardest thing I’ve faced was…",
+    "hints": [
+      "The challenge in one line",
+      "What happened and what changed",
+      "How it felt, honestly",
+      "What you took from it"
+    ],
+    "model_answer": "The hardest thing I’ve faced was failing my first year at university. I’d been working nights and fell behind. I felt like I’d let everyone down. So I switched to part-time work, built a study routine, and passed the resit with a merit. It taught me that a setback is just a slower route."
+  },
+  {
+    "id": "s6",
+    "question": "How did you two meet?",
+    "category": "Storytelling",
+    "level": 1,
+    "seconds": 30,
+    "opener": "It’s actually a funny story…",
+    "hints": [
+      "The headline",
+      "Where and how",
+      "One detail",
+      "Why it matters"
+    ],
+    "model_answer": "It’s actually a funny story. We met because we both grabbed the last copy of the same book in a shop in Leeds. We argued about who saw it first, then agreed to share it. We’ve been sharing everything ever since."
+  },
+  {
+    "id": "s7",
+    "question": "Tell us about a time you failed and what you learned.",
+    "category": "Storytelling",
+    "level": 3,
+    "seconds": 60,
+    "opener": "I’ll be honest, one of my biggest failures was…",
+    "hints": [
+      "The failure, plainly",
+      "What happened",
+      "Own it honestly",
+      "The lesson"
+    ],
+    "model_answer": "I’ll be honest, one of my biggest failures was a product launch nobody came to. We spent three months building it and only told people the week before. Watching an empty room was painful. Now I start talking to customers on day one, not the last week."
+  },
+  {
+    "id": "s8",
+    "question": "Give a short speech at a friend’s leaving do.",
+    "category": "Storytelling",
+    "level": 2,
+    "seconds": 60,
+    "opener": "I’ve known Jess for five years, and…",
+    "hints": [
+      "What they mean to you",
+      "One story about them",
+      "The detail everyone will recognise",
+      "Raise a glass"
+    ],
+    "model_answer": "I’ve known Jess for five years, and she’s the person who makes this team work. On my first day, she spotted I was lost and walked me round the whole building. She’s done that for half the people in this room. Please raise your glasses to Jess and her next adventure."
+  },
+  {
+    "id": "s9",
+    "question": "What’s a moment that changed your mind about something?",
+    "category": "Storytelling",
+    "level": 3,
+    "seconds": 45,
+    "opener": "I used to think…, until…",
+    "hints": [
+      "What you used to think",
+      "The moment that changed it",
+      "How it felt",
+      "What you think now"
+    ],
+    "model_answer": "I used to think asking for help made you look weak, until I got stuck on a project for two weeks. A colleague solved it in ten minutes. I felt silly for waiting so long. Now I ask early, and I get twice as much done."
+  },
+  {
+    "id": "s10",
+    "question": "Tell me about someone who inspired you.",
+    "category": "Storytelling",
+    "level": 2,
+    "seconds": 45,
+    "opener": "The person who inspired me most is…",
+    "hints": [
+      "Who and why",
+      "One moment with them",
+      "A detail you remember",
+      "What you carry from them"
+    ],
+    "model_answer": "The person who inspired me most is my grandad. He ran a corner shop for forty years and knew every customer’s name. I remember him giving bread to a family who couldn’t pay, without making a fuss. I try to treat people the way he did."
+  },
+  {
+    "id": "s11",
+    "question": "Tell a story about your first job.",
+    "category": "Storytelling",
+    "level": 1,
+    "seconds": 45,
+    "opener": "My first job was…",
+    "hints": [
+      "The job and the point",
+      "What happened",
+      "One detail",
+      "What it taught you"
+    ],
+    "model_answer": "My first job was washing dishes at a busy Italian restaurant. On a Saturday night we served three hundred people, and I couldn’t keep up. The head chef jumped in beside me without a word. It taught me that good leaders roll their sleeves up."
+  },
+  {
+    "id": "s12",
+    "question": "Tell us about a trip you’ll never forget.",
+    "category": "Storytelling",
+    "level": 1,
+    "seconds": 45,
+    "opener": "The trip I’ll never forget is…",
+    "hints": [
+      "Where and why it stuck",
+      "What happened",
+      "The moment that made it",
+      "What it gave you"
+    ],
+    "model_answer": "The trip I’ll never forget is a train ride across Scotland. We missed our connection and ended up in a tiny village for the night. A stranger invited us to a ceilidh in the village hall. Sometimes the best plans are the ones that go wrong."
+  },
+  {
+    "id": "s13",
+    "question": "Tell a customer story that shows why your work matters.",
+    "category": "Storytelling",
+    "level": 3,
+    "seconds": 60,
+    "opener": "Let me tell you about one customer…",
+    "hints": [
+      "Why it matters, in one line",
+      "The customer and the problem",
+      "The moment it changed",
+      "What it means for them"
+    ],
+    "model_answer": "Let me tell you about one customer, a bakery owner called Priya. She was spending every Sunday night on paperwork. After two weeks on our system, she got her Sundays back. She told us she’d had dinner with her kids for the first time in months. That’s why we do this."
+  },
+  {
+    "id": "s14",
+    "question": "What’s the best advice you’ve ever been given?",
+    "category": "Storytelling",
+    "level": 2,
+    "seconds": 45,
+    "opener": "The best advice I ever got was…",
+    "hints": [
+      "The advice",
+      "Who gave it and when",
+      "The moment it made sense",
+      "How you use it now"
+    ],
+    "model_answer": "The best advice I ever got was “Say less, mean more.” My first boss told me after a meeting where I talked for ten minutes and said nothing. It stung, but she was right. Now I plan my one point before I speak."
+  },
+  {
+    "id": "s15",
+    "question": "Tell a story with a twist.",
+    "category": "Storytelling",
+    "level": 4,
+    "seconds": 60,
+    "opener": "Everyone thought…, but…",
+    "hints": [
+      "The point (save the twist)",
+      "The set-up",
+      "The detail that hides the twist",
+      "The twist and what it means"
+    ],
+    "model_answer": "Everyone thought the new hire was shy, because she barely spoke for a month. Then, at the big client pitch, our presenter was stuck in traffic. She stood up and delivered the whole thing without notes. It turned out she’d been listening the entire time. The quiet ones are often the most prepared."
+  },
+  {
+    "id": "i6",
+    "question": "What’s your greatest strength?",
+    "category": "Interviews",
+    "level": 1,
+    "seconds": 30,
+    "opener": "My biggest strength is…",
+    "hints": [
+      "Your strength in one line",
+      "Why it matters for this role",
+      "One example",
+      "What it means for them"
+    ],
+    "model_answer": "My biggest strength is staying calm when plans change. In a busy team that matters, because someone has to keep things moving. Last winter our supplier pulled out a week before launch, and I found a replacement in two days. You’d get someone who steadies the room."
+  },
+  {
+    "id": "i7",
+    "question": "Why are you leaving your current job?",
+    "category": "Interviews",
+    "level": 3,
+    "seconds": 45,
+    "opener": "I’m looking for…",
+    "hints": [
+      "The honest, positive reason",
+      "What you want next",
+      "One example of growth",
+      "Why this role fits"
+    ],
+    "model_answer": "I’m looking for more responsibility than my current role can offer. I’ve learned a lot there, and I’m grateful for it. Over the past year I’ve led small projects on my own, and I want to do that properly. This role gives me that step up."
+  },
+  {
+    "id": "i8",
+    "question": "Tell me about a time you worked in a team.",
+    "category": "Interviews",
+    "level": 2,
+    "seconds": 45,
+    "opener": "In my last role, our team…",
+    "hints": [
+      "The situation in one line",
+      "Your part",
+      "What you did",
+      "The result"
+    ],
+    "model_answer": "In my last role, our team had three weeks to rebuild the booking system. My part was keeping everyone in sync, because we were split across two offices. I set up a ten-minute check-in every morning. We launched on time, and the check-in is still running."
+  },
+  {
+    "id": "i9",
+    "question": "Tell me about a mistake you made.",
+    "category": "Interviews",
+    "level": 3,
+    "seconds": 45,
+    "opener": "One mistake I learned from was…",
+    "hints": [
+      "The mistake, plainly",
+      "Why it happened",
+      "What you did about it",
+      "What you do differently now"
+    ],
+    "model_answer": "One mistake I learned from was sending a client report without a second check. It had a wrong figure, because I was rushing to hit a deadline. I called the client straight away and sent a corrected version within the hour. Now every report gets a second pair of eyes, however tight the deadline."
+  },
+  {
+    "id": "i10",
+    "question": "What salary are you expecting?",
+    "category": "Interviews",
+    "level": 4,
+    "seconds": 30,
+    "opener": "Based on the role, I’m looking at…",
+    "hints": [
+      "A clear range",
+      "Why it’s fair",
+      "One piece of evidence",
+      "Stay open"
+    ],
+    "model_answer": "Based on the role, I’m looking at £38,000 to £42,000. That’s in line with similar roles in London, and it reflects the team leadership in this one. I’m already managing two people. I’m open to talking about the whole package."
+  },
+  {
+    "id": "i11",
+    "question": "How would your colleagues describe you?",
+    "category": "Interviews",
+    "level": 2,
+    "seconds": 30,
+    "opener": "They’d say I’m…",
+    "hints": [
+      "Two words",
+      "Why they’d say it",
+      "A quick example",
+      "What it means for this team"
+    ],
+    "model_answer": "They’d say I’m reliable and calm. When something lands late on a Friday, I’m usually the one who sorts it. Last month my manager called me the team’s safe pair of hands. You’d get the same here."
+  },
+  {
+    "id": "i12",
+    "question": "Why do you want to work for us?",
+    "category": "Interviews",
+    "level": 2,
+    "seconds": 45,
+    "opener": "Because of…",
+    "hints": [
+      "Your main reason",
+      "What you know about them",
+      "How you fit",
+      "What you’d bring"
+    ],
+    "model_answer": "Because of how you treat your customers. I’ve read your reviews, and people talk about being looked after, not sold to. That’s how I’ve always worked in my own role. I’d bring that same care to your team from day one."
+  },
+  {
+    "id": "m4",
+    "question": "Can you summarise where we landed?",
+    "category": "Meetings",
+    "level": 2,
+    "seconds": 30,
+    "opener": "So, we’ve agreed…",
+    "hints": [
+      "The decision in one line",
+      "Why we chose it",
+      "Who does what",
+      "When we check in"
+    ],
+    "model_answer": "So, we’ve agreed to launch on the 14th. We chose that date because testing will be finished by then. Sam owns the launch plan, and Priya owns the emails. We’ll check in again next Tuesday."
+  },
+  {
+    "id": "m5",
+    "question": "Why is this taking longer than planned?",
+    "category": "Meetings",
+    "level": 3,
+    "seconds": 45,
+    "opener": "The short answer is…",
+    "hints": [
+      "The main reason",
+      "What caused it",
+      "What you’re doing about it",
+      "The new date"
+    ],
+    "model_answer": "The short answer is that the data took longer to clean than we expected. About a third of the records were duplicates, and we had to fix them by hand. We’ve now automated that step, so it won’t happen again. The new finish date is Friday the 20th."
+  },
+  {
+    "id": "m6",
+    "question": "Could you run us through the options?",
+    "category": "Meetings",
+    "level": 3,
+    "seconds": 60,
+    "opener": "There are two real options…",
+    "hints": [
+      "How many options, and your pick",
+      "The trade-off",
+      "An example of each",
+      "What you recommend"
+    ],
+    "model_answer": "There are two real options, and I’d go with the second. The first is cheaper but takes three months. The second costs ten per cent more but is ready in four weeks, before the busy season. I recommend the second, so we don’t miss our best sales month."
+  },
+  {
+    "id": "m7",
+    "question": "We’re running out of time. What’s the key point?",
+    "category": "Meetings",
+    "level": 2,
+    "seconds": 30,
+    "opener": "The key point is…",
+    "hints": [
+      "The point in one line",
+      "Why it matters",
+      "One fact",
+      "What you need"
+    ],
+    "model_answer": "The key point is that we need a decision on the budget today. Without it, the supplier won’t hold our price. They’ve already given us one extension. So I need a yes or no before we leave this room."
+  },
+  {
+    "id": "m8",
+    "question": "Does anyone disagree?",
+    "category": "Meetings",
+    "level": 3,
+    "seconds": 30,
+    "opener": "I see it a bit differently…",
+    "hints": [
+      "Your view, politely",
+      "Your reason",
+      "One example",
+      "A way forward"
+    ],
+    "model_answer": "I see it a bit differently. I think we’re underestimating how long training will take. When we rolled out the last system, most people needed three weeks to settle in. Could we add a week of buffer to the plan?"
+  },
+  {
+    "id": "m9",
+    "question": "Can you introduce this agenda item?",
+    "category": "Meetings",
+    "level": 2,
+    "seconds": 30,
+    "opener": "This item is about…",
+    "hints": [
+      "What it is",
+      "Why it’s on the agenda",
+      "The key fact",
+      "What you need from the group"
+    ],
+    "model_answer": "This item is about the office move. It’s here because we need to pick a date this month. The landlord needs four weeks’ notice. What I need from you is your preferred week by Friday."
+  },
+  {
+    "id": "m10",
+    "question": "What are the risks?",
+    "category": "Meetings",
+    "level": 3,
+    "seconds": 45,
+    "opener": "The biggest risk is…",
+    "hints": [
+      "The biggest risk",
+      "Why it’s a risk",
+      "An example",
+      "How to reduce it"
+    ],
+    "model_answer": "The biggest risk is that the new supplier can’t handle our volume in December. They’ve never had an order this size. Last year our old supplier fell two weeks behind at Christmas. So I’d keep a small backup order with them, just in case."
+  },
+  {
+    "id": "pi5",
+    "question": "Why now?",
+    "category": "Pitching",
+    "level": 3,
+    "seconds": 30,
+    "opener": "Because right now…",
+    "hints": [
+      "Why the timing matters",
+      "What’s changed",
+      "Proof",
+      "The ask"
+    ],
+    "model_answer": "Because right now our competitors are still slow to move. The new rules come in next April, and everyone will need a solution. Three of our clients have already asked us about it. If we start this month, we’ll be first."
+  },
+  {
+    "id": "pi6",
+    "question": "Who else is doing this?",
+    "category": "Pitching",
+    "level": 3,
+    "seconds": 45,
+    "opener": "A few companies, but…",
+    "hints": [
+      "Be honest about rivals",
+      "What makes you different",
+      "Proof",
+      "Why you’ll win"
+    ],
+    "model_answer": "A few companies, but none of them focus on small businesses. The big players are built for firms with their own IT teams. Our pilot customers are cafés and salons, and they set it up in ten minutes. That simplicity is why we’ll win this market."
+  },
+  {
+    "id": "pi7",
+    "question": "How do you know people want this?",
+    "category": "Pitching",
+    "level": 3,
+    "seconds": 45,
+    "opener": "We’ve tested it with…",
+    "hints": [
+      "Your evidence in one line",
+      "How you tested",
+      "A real example",
+      "What it means"
+    ],
+    "model_answer": "We’ve tested it with forty customers, and most of them came back. We ran a six-week trial with no advertising. One customer used it every single day and told five friends. That tells us people want this, and they’ll share it."
+  },
+  {
+    "id": "pi8",
+    "question": "What do you need from us?",
+    "category": "Pitching",
+    "level": 2,
+    "seconds": 30,
+    "opener": "We need…",
+    "hints": [
+      "The ask, exactly",
+      "Why that amount",
+      "What it gets you",
+      "When"
+    ],
+    "model_answer": "We need £20,000 and an introduction to your buying team. The money covers six months of building. In return, you get first access and a share of the profit. We’d like to start in January."
+  },
+  {
+    "id": "pi9",
+    "question": "What happens if it doesn’t work?",
+    "category": "Pitching",
+    "level": 4,
+    "seconds": 45,
+    "opener": "If it doesn’t work…",
+    "hints": [
+      "Answer directly",
+      "How you limit the risk",
+      "An example",
+      "Why it’s still worth it"
+    ],
+    "model_answer": "If it doesn’t work, we’ll know within eight weeks and stop. We’ve set clear targets for every fortnight, so nothing drags on. We did the same with our last trial and stopped it after week four. The most you can lose is a small, fixed amount."
+  },
+  {
+    "id": "pi10",
+    "question": "Sell me this idea in 30 seconds.",
+    "category": "Pitching",
+    "level": 2,
+    "seconds": 30,
+    "opener": "Picture this…",
+    "hints": [
+      "The idea in one line",
+      "The problem",
+      "One example",
+      "The ask"
+    ],
+    "model_answer": "Picture this: no more queues at the school canteen. Parents order lunch on their phone the night before. At one pilot school, waiting time dropped from twenty minutes to two. We’d love to bring it to your schools next term."
+  },
+  {
+    "id": "pi11",
+    "question": "What’s your plan for the first 90 days?",
+    "category": "Pitching",
+    "level": 3,
+    "seconds": 60,
+    "opener": "In the first 90 days, we’ll…",
+    "hints": [
+      "The goal in one line",
+      "The three phases",
+      "One early result",
+      "How you’ll measure it"
+    ],
+    "model_answer": "In the first 90 days, we’ll prove it works with ten paying customers. Month one is setting up, month two is the trial, and month three is the review. We already have four customers lined up. We’ll measure success by how many keep paying after the trial."
+  },
+  {
+    "id": "e6",
+    "question": "Where are you from?",
+    "category": "Everyday",
+    "level": 1,
+    "seconds": 30,
+    "opener": "I’m from…",
+    "hints": [
+      "Where, in one line",
+      "What it’s like",
+      "One detail",
+      "Ask them back"
+    ],
+    "model_answer": "I’m from Leicester, born and raised. It’s a busy, friendly city with amazing food. The curry on the Golden Mile is honestly the best I’ve had. Where did you grow up?"
+  },
+  {
+    "id": "e7",
+    "question": "Any plans for the holidays?",
+    "category": "Everyday",
+    "level": 1,
+    "seconds": 30,
+    "opener": "We’re planning to…",
+    "hints": [
+      "The plan in one line",
+      "Why",
+      "One detail",
+      "Ask them back"
+    ],
+    "model_answer": "We’re planning to keep it quiet this year. Work’s been non-stop, so I just want to rest. I’ve got a stack of books and a long walk planned every morning. What about you?"
+  },
+  {
+    "id": "e8",
+    "question": "How was your trip?",
+    "category": "Everyday",
+    "level": 1,
+    "seconds": 30,
+    "opener": "It was…",
+    "hints": [
+      "How it was, in a word",
+      "Why",
+      "The best moment",
+      "Ask them back"
+    ],
+    "model_answer": "It was brilliant, honestly. We needed a proper break, and Lisbon was perfect for it. The highlight was watching the sunset from the castle on our last night. Have you ever been?"
+  },
+  {
+    "id": "e9",
+    "question": "What should we do this weekend?",
+    "category": "Everyday",
+    "level": 1,
+    "seconds": 30,
+    "opener": "Let’s…",
+    "hints": [
+      "Your suggestion",
+      "Why",
+      "One detail",
+      "Check with them"
+    ],
+    "model_answer": "Let’s go for a long walk and a pub lunch. We’ve been inside all week, so we need some air. The place by the river does a great Sunday roast. Does that sound good to you?"
+  },
+  {
+    "id": "e10",
+    "question": "Have you been busy lately?",
+    "category": "Everyday",
+    "level": 1,
+    "seconds": 30,
+    "opener": "Really busy, yes…",
+    "hints": [
+      "The honest answer",
+      "Why",
+      "One example",
+      "Ask them back"
+    ],
+    "model_answer": "Really busy, yes, but the good kind. We’ve just started a big project at work. This week I’ve been running the planning sessions, which I actually enjoy. How about you?"
+  },
+  {
+    "id": "e11",
+    "question": "What would you recommend I watch?",
+    "category": "Everyday",
+    "level": 1,
+    "seconds": 30,
+    "opener": "You should watch…",
+    "hints": [
+      "Your pick",
+      "Why you love it",
+      "One detail",
+      "Why they’d like it"
+    ],
+    "model_answer": "You should watch The Bear. It’s about a chef taking over his family’s restaurant, and it’s brilliantly made. One episode is filmed in a single take, and it had me on the edge of my seat. You love cooking, so you’d really enjoy it."
+  },
+  {
+    "id": "e12",
+    "question": "Why did you choose your course or career?",
+    "category": "Everyday",
+    "level": 2,
+    "seconds": 45,
+    "opener": "I chose it because…",
+    "hints": [
+      "Your reason in one line",
+      "What drew you in",
+      "The moment that decided it",
+      "How you feel about it now"
+    ],
+    "model_answer": "I chose nursing because I like being useful in a real, practical way. I always liked science, but I wanted to work with people. When my nan was in hospital, the nurses made all the difference. I still feel that every shift."
+  },
+  {
+    "id": "d5",
+    "question": "Can you stay late tonight?",
+    "category": "Difficult",
+    "level": 2,
+    "seconds": 30,
+    "opener": "I can’t tonight, but…",
+    "hints": [
+      "A clear, kind no",
+      "Why",
+      "An alternative",
+      "Keep it open"
+    ],
+    "model_answer": "I can’t tonight, but I can help another way. I’ve got a family commitment I can’t move. I could come in an hour early tomorrow and finish it first thing. Would that work?"
+  },
+  {
+    "id": "d6",
+    "question": "Why should I give you a pay rise?",
+    "category": "Difficult",
+    "level": 4,
+    "seconds": 60,
+    "opener": "Because over the past year…",
+    "hints": [
+      "Your case in one line",
+      "Why you deserve it",
+      "Evidence",
+      "The ask"
+    ],
+    "model_answer": "Because over the past year, my role has grown well beyond the job description. I now manage two people and our biggest client. That client renewed for two years, worth £80,000. I’m asking for a rise to £36,000 to match the work I’m doing."
+  },
+  {
+    "id": "d7",
+    "question": "You keep interrupting me in meetings.",
+    "category": "Difficult",
+    "level": 3,
+    "seconds": 45,
+    "opener": "You’re right, and I’m sorry…",
+    "hints": [
+      "Acknowledge it",
+      "Own it",
+      "What you’ll change",
+      "Ask for help"
+    ],
+    "model_answer": "You’re right, and I’m sorry. I get excited and jump in, but that’s no excuse. From now on I’ll let you finish before I speak. If I slip, please call me out. I’d rather know."
+  },
+  {
+    "id": "d8",
+    "question": "I need to give you some feedback on your work.",
+    "category": "Difficult",
+    "level": 3,
+    "seconds": 45,
+    "opener": "Thanks, I’d like to hear it…",
+    "hints": [
+      "Welcome it",
+      "Show you’re listening",
+      "Ask for one example",
+      "Agree a next step"
+    ],
+    "model_answer": "Thanks, I’d like to hear it. I want to get better, so please be straight with me. Could you give me one example, so I know exactly what to change? Then let’s agree what good looks like for next time."
+  },
+  {
+    "id": "d9",
+    "question": "Can you tell the team the project is cancelled?",
+    "category": "Difficult",
+    "level": 4,
+    "seconds": 60,
+    "opener": "I have some disappointing news…",
+    "hints": [
+      "The news, clearly",
+      "Why it happened",
+      "Own the impact",
+      "What happens next"
+    ],
+    "model_answer": "I have some disappointing news: the project has been cancelled. The budget has moved to the new system, which the board sees as more urgent. I know how much work you’ve all put in, and that matters. Tomorrow I’ll meet each of you to talk about what’s next."
+  },
+  {
+    "id": "d10",
+    "question": "Why didn’t you reply to my message?",
+    "category": "Difficult",
+    "level": 2,
+    "seconds": 30,
+    "opener": "You’re right, I should have…",
+    "hints": [
+      "Own it",
+      "Why, briefly",
+      "Make it right",
+      "What you’ll do"
+    ],
+    "model_answer": "You’re right, I should have replied. It got buried in a busy week, which isn’t fair on you. Let me answer properly now. And from now on I’ll reply the same day, even if it’s just to say I’ll come back to you."
+  },
+  {
+    "id": "d11",
+    "question": "Can you lower your price?",
+    "category": "Difficult",
+    "level": 4,
+    "seconds": 45,
+    "opener": "I can’t lower the price, but…",
+    "hints": [
+      "A clear position",
+      "Why the price is fair",
+      "Proof",
+      "An alternative"
+    ],
+    "model_answer": "I can’t lower the price, but I can add something. The price reflects the quality, and our clients see that: last year, nine in ten renewed. What I can do is include the first month’s support for free."
+  },
+  {
+    "id": "n5",
+    "question": "What do you enjoy most about what you do?",
+    "category": "Networking",
+    "level": 1,
+    "seconds": 30,
+    "opener": "Honestly, it’s…",
+    "hints": [
+      "The answer in one line",
+      "Why",
+      "A recent moment",
+      "Ask them back"
+    ],
+    "model_answer": "Honestly, it’s seeing an idea turn into something real. I work in product design, so I shape things people use every day. Last week a customer thanked us for a feature we built. What about you?"
+  },
+  {
+    "id": "n6",
+    "question": "Can you tell me a bit about your company?",
+    "category": "Networking",
+    "level": 2,
+    "seconds": 45,
+    "opener": "We’re a…",
+    "hints": [
+      "What the company does",
+      "Who for",
+      "One result",
+      "A link to them"
+    ],
+    "model_answer": "We’re a small design agency in Manchester. We help charities tell their story online. Last year we rebuilt a hospice website, and donations went up by a third. You work with charities too, so we might have a lot in common."
+  },
+  {
+    "id": "n7",
+    "question": "What are you looking for at the moment?",
+    "category": "Networking",
+    "level": 2,
+    "seconds": 30,
+    "opener": "Right now I’m looking for…",
+    "hints": [
+      "What you want, clearly",
+      "Why",
+      "One detail",
+      "How they could help"
+    ],
+    "model_answer": "Right now I’m looking for a mentor in marketing. I’m moving from sales into a marketing role. I’ve done two short courses, but I want real-world advice. If you know anyone open to a coffee, I’d love an introduction."
+  },
+  {
+    "id": "n8",
+    "question": "Have we met before?",
+    "category": "Networking",
+    "level": 1,
+    "seconds": 30,
+    "opener": "I don’t think so…",
+    "hints": [
+      "Answer warmly",
+      "Introduce yourself",
+      "One detail",
+      "Ask about them"
+    ],
+    "model_answer": "I don’t think so, but it’s lovely to meet you now. I’m Sam, and I run a small bakery in Bristol. I’m here to learn about selling online. What brings you here?"
+  },
+  {
+    "id": "n9",
+    "question": "Why did you start your business?",
+    "category": "Networking",
+    "level": 2,
+    "seconds": 45,
+    "opener": "I started it because…",
+    "hints": [
+      "Your reason in one line",
+      "The problem you saw",
+      "The moment you decided",
+      "Where it is now"
+    ],
+    "model_answer": "I started it because I couldn’t find good, affordable childcare near me. Lots of parents had the same problem. When three friends asked me to look after their kids, I realised it was a business. Two years on, we look after forty children."
+  },
+  {
+    "id": "n10",
+    "question": "Shall we stay in touch?",
+    "category": "Networking",
+    "level": 1,
+    "seconds": 30,
+    "opener": "Yes, definitely…",
+    "hints": [
+      "Say yes, warmly",
+      "Why",
+      "A specific next step",
+      "Make it easy"
+    ],
+    "model_answer": "Yes, definitely. I’d love to hear how your launch goes. Why don’t we grab a coffee next month? I’ll message you on LinkedIn tonight so we have each other’s details."
+  },
+  {
+    "id": "n11",
+    "question": "What are you working to get better at?",
+    "category": "Networking",
+    "level": 2,
+    "seconds": 30,
+    "opener": "At the moment, it’s…",
+    "hints": [
+      "The skill",
+      "Why",
+      "What you’re doing about it",
+      "Ask them back"
+    ],
+    "model_answer": "At the moment, it’s public speaking. I present to clients more often now, and I want to sound confident. I practise for ten minutes most mornings. Is there anything you’re working on?"
+  },
+  {
+    "id": "c5",
+    "question": "Can you speak up? We can’t hear you at the back.",
+    "category": "Confidence",
+    "level": 2,
+    "seconds": 30,
+    "opener": "Of course. What I was saying is…",
+    "hints": [
+      "Restart calmly, louder",
+      "Your point again",
+      "One example",
+      "Check they’ve got it"
+    ],
+    "model_answer": "Of course. What I was saying is that we’re moving the deadline to Friday. That gives us two extra days for testing. Last time, those two days caught the biggest bug. Can everyone hear me now?"
+  },
+  {
+    "id": "c6",
+    "question": "Can you lead the meeting today?",
+    "category": "Confidence",
+    "level": 3,
+    "seconds": 45,
+    "opener": "Yes, happy to…",
+    "hints": [
+      "Accept clearly",
+      "The aim of the meeting",
+      "The plan",
+      "How you’ll finish"
+    ],
+    "model_answer": "Yes, happy to. Today’s aim is to agree next month’s priorities. We’ll take ten minutes on each of the three projects. By the end, each one will have an owner and a date."
+  },
+  {
+    "id": "c7",
+    "question": "Can you give a toast at the wedding?",
+    "category": "Confidence",
+    "level": 3,
+    "seconds": 60,
+    "opener": "I’d be honoured…",
+    "hints": [
+      "Accept warmly",
+      "Who they are to you",
+      "One short story",
+      "Raise a glass"
+    ],
+    "model_answer": "I’d be honoured. Amir has been my best friend since we were eleven. I knew Sara was the one when he skipped football to help her move house. Please raise your glasses to Amir and Sara."
+  },
+  {
+    "id": "c8",
+    "question": "Do you have anything to add?",
+    "category": "Confidence",
+    "level": 1,
+    "seconds": 30,
+    "opener": "Just one thing…",
+    "hints": [
+      "One clear point",
+      "Why it matters",
+      "A quick example",
+      "Hand back"
+    ],
+    "model_answer": "Just one thing: let’s keep the customer survey short. People drop out after about five questions. Our last survey lost half its answers after question six. That’s all from me."
+  },
+  {
+    "id": "c9",
+    "question": "Can you take a question from the audience?",
+    "category": "Confidence",
+    "level": 3,
+    "seconds": 45,
+    "opener": "Great question…",
+    "hints": [
+      "Answer in one line",
+      "Why",
+      "An example",
+      "Check it answered them"
+    ],
+    "model_answer": "Great question. Yes, the app works offline. We built it for people on trains and in rural areas. One of our testers used it for a whole week in the Highlands. Does that answer your question?"
+  },
+  {
+    "id": "c10",
+    "question": "You seem nervous. Are you okay?",
+    "category": "Confidence",
+    "level": 2,
+    "seconds": 30,
+    "opener": "A little, but I’m ready…",
+    "hints": [
+      "Be honest, calmly",
+      "Why",
+      "What you’ve done to prepare",
+      "Move forward"
+    ],
+    "model_answer": "A little, but I’m ready. This matters to me, so a few nerves are normal. I’ve practised this three times today. Let’s get started."
+  },
+  {
+    "id": "c11",
+    "question": "Tell us something interesting about yourself.",
+    "category": "Confidence",
+    "level": 1,
+    "seconds": 30,
+    "opener": "Something people don’t expect…",
+    "hints": [
+      "The fact in one line",
+      "The story behind it",
+      "One detail",
+      "Bring it back to now"
+    ],
+    "model_answer": "Something people don’t expect is that I used to sing in a choir. I joined to beat my nerves about performing. Our biggest show was at the Royal Albert Hall. It’s probably why a microphone doesn’t scare me now."
+  },
+  {
+    "id": "f9",
+    "question": "Tell a friend you feel taken for granted.",
+    "category": "Feelings",
+    "level": 3,
+    "seconds": 45,
+    "opener": "I need to be honest…",
+    "hints": [
+      "Name the feeling",
+      "What happened",
+      "Own it: “I feel”, not “you always”",
+      "Ask for what you need"
+    ],
+    "model_answer": "I need to be honest: I’ve been feeling taken for granted. The last few times we met up, I organised everything and paid for most of it. I don’t think you meant it, but it’s been building up. Could we share it more from now on?"
+  },
+  {
+    "id": "f10",
+    "question": "Say sorry for something you said in an argument.",
+    "category": "Feelings",
+    "level": 3,
+    "seconds": 45,
+    "opener": "I’m sorry for what I said…",
+    "hints": [
+      "The apology, plainly",
+      "What you said",
+      "Own it without excuses",
+      "What you’ll do differently"
+    ],
+    "model_answer": "I’m sorry for what I said last night. Calling you selfish was unfair and hurtful. I was stressed, but that’s no excuse for taking it out on you. Next time I’ll take a breath before I say something I don’t mean."
+  },
+  {
+    "id": "f11",
+    "question": "Tell someone you’re proud of them.",
+    "category": "Feelings",
+    "level": 1,
+    "seconds": 30,
+    "opener": "I just want to say…",
+    "hints": [
+      "The feeling, warmly",
+      "What they did",
+      "Why it matters to you",
+      "Encourage them"
+    ],
+    "model_answer": "I just want to say I’m really proud of you. You passed your driving test after everything this year. Watching you keep going when it got hard has inspired me. Enjoy it, you’ve earned it."
+  },
+  {
+    "id": "f12",
+    "question": "Tell your manager you’re feeling overwhelmed.",
+    "category": "Feelings",
+    "level": 3,
+    "seconds": 60,
+    "opener": "I wanted to be honest with you…",
+    "hints": [
+      "Name the feeling",
+      "What’s causing it",
+      "Own it calmly",
+      "Ask for specific help"
+    ],
+    "model_answer": "I wanted to be honest with you: I’m feeling overwhelmed at the moment. I’m running three projects, and two have the same deadline. I want to do them all well, and right now I can’t. Could we move one deadline or share one project?"
+  },
+  {
+    "id": "f13",
+    "question": "Tell a friend you miss them.",
+    "category": "Feelings",
+    "level": 1,
+    "seconds": 30,
+    "opener": "I’ve been missing you…",
+    "hints": [
+      "The feeling",
+      "Why now",
+      "Own it",
+      "Suggest a plan"
+    ],
+    "model_answer": "I’ve been missing you lately. We used to talk every week, and it’s been months. I know life’s busy for both of us, and I haven’t reached out either. Can we get dinner this month?"
+  },
+  {
+    "id": "f14",
+    "question": "Tell someone they hurt your feelings, calmly.",
+    "category": "Feelings",
+    "level": 3,
+    "seconds": 45,
+    "opener": "I felt hurt when…",
+    "hints": [
+      "Name the feeling",
+      "The moment",
+      "Own it: “I felt”",
+      "What you’d like"
+    ],
+    "model_answer": "I felt hurt when you laughed at my idea in front of the team. I’d worked hard on it, and it knocked my confidence. Maybe you didn’t realise how it came across. Next time, could you give me feedback one-to-one?"
+  },
+  {
+    "id": "f15",
+    "question": "Tell your partner what you need after a hard day.",
+    "category": "Feelings",
+    "level": 2,
+    "seconds": 30,
+    "opener": "I’ve had a hard day…",
+    "hints": [
+      "The feeling",
+      "What happened, briefly",
+      "Own it",
+      "What you need"
+    ],
+    "model_answer": "I’ve had a hard day, and I’m feeling drained. A client shouted at me this afternoon, and it’s stayed with me. I don’t need you to fix it. I just need a cup of tea and half an hour to talk."
+  }
+]

@@ -1,0 +1,28 @@
+import { z } from "zod";
+import { requireAdminSession } from "@/lib/auth/session";
+import { updateEmailAlert } from "@/lib/data/team";
+import { logActivity } from "@/lib/data/activity";
+import { handleRouteError, jsonOk } from "@/lib/api";
+
+const bodySchema = z.object({
+  enabled: z.boolean(),
+});
+
+export async function PATCH(
+  req: Request,
+  ctx: { params: Promise<{ id: string }> },
+) {
+  try {
+    const session = await requireAdminSession("settings.write");
+    const { id } = await ctx.params;
+    const body = bodySchema.parse(await req.json());
+    const row = await updateEmailAlert(id, body.enabled);
+    await logActivity(
+      session.profile.full_name || session.email,
+      `${body.enabled ? "Enabled" : "Disabled"} alert ${id}`,
+    );
+    return jsonOk(row);
+  } catch (err) {
+    return handleRouteError(err);
+  }
+}
