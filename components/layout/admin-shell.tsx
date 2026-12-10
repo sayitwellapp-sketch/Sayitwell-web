@@ -14,7 +14,7 @@ export function AdminShell({
 }) {
   return (
     <ToastProvider>
-      <AdminMobileTabs />
+      <AdminMobileTabs fullName={fullName} roleLabel={roleLabel} />
       <div className="grid min-h-screen grid-cols-1 min-[901px]:grid-cols-[240px_1fr]">
         <AdminSidebar fullName={fullName} roleLabel={roleLabel} />
         <main className="min-w-0 px-[30px] pt-[26px] pb-10 max-[900px]:px-3.5 max-[900px]:pt-[18px]">
