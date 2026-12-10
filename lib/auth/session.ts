@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import { getAdminProfileForUser } from "@/lib/auth/profile";
+import { connection } from "next/server";
 import type { AdminProfile, AdminRole } from "@/lib/types";
 import {
   assertPermission,
@@ -28,6 +29,7 @@ export type AdminSession = {
 export async function requireAdminSession(
   permission?: Permission,
 ): Promise<AdminSession> {
+  await connection();
   const supabase = await createClient();
   const {
     data: { user },

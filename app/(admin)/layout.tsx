@@ -1,7 +1,9 @@
 import { AdminShell } from "@/components/layout/admin-shell";
 import { createClient } from "@/lib/supabase/server";
 import { getAdminProfileForUser } from "@/lib/auth/profile";
+import { connection } from "next/server";
 import { redirect } from "next/navigation";
+import { Suspense } from "react";
 
 const ROLE_LABEL: Record<string, string> = {
   owner: "Owner",
@@ -15,6 +17,21 @@ export default async function AdminLayout({
 }: {
   children: React.ReactNode;
 }) {
+  return (
+    <Suspense
+      fallback={<div className="p-6 text-sm text-muted">Loading admin…</div>}
+    >
+      <AuthenticatedAdminLayout>{children}</AuthenticatedAdminLayout>
+    </Suspense>
+  );
+}
+
+async function AuthenticatedAdminLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  await connection();
   const supabase = await createClient();
   const {
     data: { user },

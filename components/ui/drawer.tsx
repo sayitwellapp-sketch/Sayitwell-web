@@ -20,16 +20,18 @@ export function Drawer({
 
   return (
     <div
-      className={`fixed inset-0 z-20 flex ${
-        side === "left" ? "justify-start" : "justify-end"
-      } bg-[#06143355]`}
+      className={`fixed inset-0 z-20 flex bg-[#06143355] ${
+        side === "left"
+          ? "items-stretch justify-start px-[clamp(16px,10vw,48px)] py-[clamp(12px,4vh,22px)]"
+          : "justify-end"
+      }`}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
       <div
         className={`flex h-full ${
-          side === "left" ? "w-[min(88vw,336px)]" : "w-full max-w-[460px]"
+          side === "left" ? "w-full max-w-[336px]" : "w-full max-w-[460px]"
         } flex-col gap-3.5 overflow-y-auto bg-white p-6 ${
           side === "left"
             ? "shadow-[20px_0_40px_#06143322]"
